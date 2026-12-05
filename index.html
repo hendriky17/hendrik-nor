@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Hendrik & Nor — Minggu, 28 Maret 2027</title>
+
+  <!-- ===================================================================== -->
+  <!-- KONFIGURASI DATABASE GITHUB PAGES (GOOGLE SPREADSHEET GRATIS)         -->
+  <!-- Tempelkan URL Web App Google Apps Script Anda (akhiran /exec)         -->
+  <!-- di dalam tanda kutip di bawah ini sebelum upload ke GitHub Pages.     -->
+  <!-- Contoh: window.GOOGLE_SCRIPT_URL = "https://script.google.com/...";   -->
+  <!-- ===================================================================== -->
+  <script>
+    window.GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7MTx0DJ-va2pDabOeF9B9kYzKP66WDzHBta0pZmIkujuIaWbSeHynOScaOVTyfyJEJg/exec";
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts Matching Exact Reference Typography + Islamic Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F1E7',
+            cream: '#F1E5D2',
+            sage: {
+              50: '#F8F0E7',
+              100: '#EEDFCB',
+              200: '#D9BFA8',
+              500: '#8B3548',
+              600: '#76283B',
+              700: '#5B1D2D',
+            },
+            champagne: '#D8CFC2',
+            ink: '#111111'
+          },
+          fontFamily: {
+            geometric: ['Jost', 'Montserrat', 'sans-serif'],
+            sansclean: ['Montserrat', 'sans-serif'],
+            serifnum: ['Cormorant Garamond', 'Georgia', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            arabic: ['Amiri', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #F1E5D2 0%, #DCC9B4 100%);
+      color: #1F2421;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Mobile-First Centered Frame */
+    .invitation-frame {
+      width: 100%;
+      max-width: 450px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: #F8F1E7;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(30, 25, 18, 0.18);
+      overflow-x: hidden;
+    }
+
+    /* Cover Overlay Lock & Transition */
+    body.locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    #cover-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      z-index: 60;
+      background: linear-gradient(180deg, #FBF6EE 0%, #F3E8D8 52%, #EBDCC9 100%);
+      transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.9s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #cover-overlay.opened {
+      transform: translate(-50%, -105%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Watercolor Paper Grain Effect */
+    .watercolor-paper {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 0),
+        radial-gradient(rgba(215, 206, 190, 0.18) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Tabular numbers for stable countdown */
+    .countdown-digits {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+    }
+
+    /* Gentle Floating Animations */
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(0.9deg) translateY(-3px); }
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-sway {
+      animation: swaySlow 6s ease-in-out infinite;
+    }
+
+    .animate-btn-pulse {
+      animation: pulseGentle 2.8s ease-in-out infinite;
+    }
+
+    .spin-disc {
+      animation: spinSlow 9s linear infinite;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar for Guestbook */
+    .guestbook-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .guestbook-scroll::-webkit-scrollbar-track {
+      background: #F3EFE6;
+      border-radius: 999px;
+    }
+    .guestbook-scroll::-webkit-scrollbar-thumb {
+      background: #C5D2C6;
+      border-radius: 999px;
+    }
+
+    /* Arabic Typography Line Height */
+    .arabic-verse {
+      line-height: 2.15;
+      direction: rtl;
+    }
+
+    /* ========================================================= */
+    /* ANIMASI AMPLOP BUKA-TUTUP DI SAMPUL                       */
+    /* ========================================================= */
+    @keyframes envFlapOpenClose {
+      0%, 14% {
+        transform: scaleY(-0.95);
+      }
+      38%, 68% {
+        transform: scaleY(1);
+      }
+      90%, 100% {
+        transform: scaleY(-0.95);
+      }
+    }
+
+    @keyframes envLetterSlide {
+      0%, 26% {
+        transform: translateY(12px);
+        opacity: 0.15;
+      }
+      44%, 64% {
+        transform: translateY(-2.5px);
+        opacity: 1;
+      }
+      78%, 100% {
+        transform: translateY(12px);
+        opacity: 0.15;
+      }
+    }
+
+    @keyframes envGentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-3.5px);
+      }
+    }
+
+    .env-float-wrap {
+      animation: envGentleFloat 3.6s ease-in-out infinite;
+    }
+
+    .env-flap-anim {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: envFlapOpenClose 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .env-letter-anim {
+      animation: envLetterSlide 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* ========================================================= */
+    /* ANIMASI BUNGA LILY OF THE VALLEY (MEKAR & MELAMBAI)       */
+    /* ========================================================= */
+    @keyframes lotvStemSwayLeft {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(3.5deg) translateY(-2px); }
+    }
+
+    @keyframes lotvStemSwayRight {
+      0%, 100% { transform: rotate(2deg) scaleX(-1) translateY(0px); }
+      50% { transform: rotate(-3.5deg) scaleX(-1) translateY(-2px); }
+    }
+
+    @keyframes lotvBellBloom {
+      0%, 100% {
+        transform: scale(0.76, 0.84) rotate(-6deg);
+        opacity: 0.88;
+      }
+      45%, 65% {
+        transform: scale(1.08, 1.05) rotate(5deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes lotvDewSparkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.6) translateY(2px); }
+      50% { opacity: 0.9; transform: scale(1.2) translateY(-4px); }
+    }
+
+    @keyframes floatBellPetal {
+      0% {
+        transform: translateY(-10px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.65;
+      }
+      82% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(180px) translateX(18px) rotate(28deg);
+        opacity: 0;
+      }
+    }
+
+    .lotv-sway-left {
+      transform-origin: bottom center;
+      animation: lotvStemSwayLeft 5.2s ease-in-out infinite;
+    }
+
+    .lotv-sway-right {
+      transform-origin: bottom center;
+      animation: lotvStemSwayRight 5.2s ease-in-out infinite;
+    }
+
+    .lotv-bell {
+      transform-box: fill-box;
+      transform-origin: 50% 8%;
+      animation: lotvBellBloom 4.2s ease-in-out infinite;
+    }
+
+    .lotv-bell-1 { animation-delay: 0s; }
+    .lotv-bell-2 { animation-delay: 0.45s; }
+    .lotv-bell-3 { animation-delay: 0.9s; }
+    .lotv-bell-4 { animation-delay: 1.35s; }
+    .lotv-bell-5 { animation-delay: 1.8s; }
+
+    .lotv-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lotvDewSparkle 3.2s ease-in-out infinite;
+    }
+
+    .floating-lotv-bell {
+      animation: floatBellPetal 9s linear infinite;
+    }
+
+    /* ========================================================= */
+    /* TRANSISI ANTAR BAGIAN MENU (AYAT, MEMPELAI, ACARA, UCAPAN)*/
+    /* ========================================================= */
+    #section-transition-veil {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(251, 246, 238, 0.94) 0%, rgba(243, 232, 216, 0.84) 70%, rgba(232, 213, 194, 0.74) 100%);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #section-transition-veil.active {
+      opacity: 1;
+    }
+
+    #section-transition-veil .veil-badge {
+      transform: translateY(10px) scale(0.94);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #section-transition-veil.active .veil-badge {
+      transform: translateY(0px) scale(1);
+    }
+
+    @keyframes sectionCardSpotlight {
+      0% {
+        opacity: 0.45;
+        transform: translateY(22px) scale(0.965);
+        box-shadow: 0 0 0 0 rgba(91, 29, 45, 0);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.008);
+        box-shadow: 0 14px 38px rgba(91, 29, 45, 0.2);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 8px_30px rgba(91, 29, 45, 0.06);
+      }
+    }
+
+    .section-focus-anim {
+      animation: sectionCardSpotlight 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border-color: #B77A83 !important;
+    }
+
+    .nav-link-item {
+      border-radius: 9999px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    /* ========================================================= */
+    /* ANIMASI BUNGA KECIL BERTEBARAN                             */
+    /* ========================================================= */
+    #flower-fall-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 75;
+      contain: layout paint;
+    }
+
+    .falling-flower {
+      position: absolute;
+      top: -12vh;
+      left: var(--left);
+      color: var(--flower-color);
+      font-family: Georgia, serif;
+      font-size: var(--flower-size);
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 1px 3px rgba(91, 29, 45, 0.10);
+      animation: flowerDrift var(--duration) linear var(--delay) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes flowerDrift {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--flower-opacity); }
+      82% { opacity: var(--flower-opacity); }
+      100% { transform: translate3d(var(--drift), 115vh, 0) rotate(var(--rotation)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .falling-flower { animation: none; display: none; }
+    }
+
+    .nav-link-item.nav-item-active {
+      background-color: #EEDFCB;
+      color: #5B1D2D !important;
+      transform: translateY(-2px);
+      box-shadow: 0 3px 10px rgba(91, 29, 45, 0.12);
+    }
+  </style>
+</head>
+<body class="locked">\n  <div id="flower-fall-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. SAMPUL UNDANGAN (EXACT REPLICA OF REFERENCE IMAGE)     -->
+  <!-- ========================================================= -->
+  <div id="cover-overlay" aria-label="Sampul Undangan Hendrik & Nor">
+
+    <!-- Background Layer: Sheer White Chiffon Curtains, Wooden Arch & Soft Floral Tiebacks -->
+    <svg class="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 450 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Warm Ivory Wall & Floor -->
+        <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FAF7F0" />
+          <stop offset="60%" stop-color="#F5F1E7" />
+          <stop offset="88%" stop-color="#ECE7DC" />
+          <stop offset="100%" stop-color="#EFECE4" />
+        </linearGradient>
+
+        <!-- Sheer White Curtain Gradient -->
+        <linearGradient id="sheerCurtain" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+          <stop offset="50%" stop-color="#FDFCF9" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#F5F2EB" stop-opacity="0.88" />
+        </linearGradient>
+
+        <linearGradient id="curtainFold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#E7E2D8" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#E2DDD2" stop-opacity="0.35" />
+        </linearGradient>
+
+        <radialGradient id="blushRose" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F9E0DC" />
+          <stop offset="55%" stop-color="#FBF0ED" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85" />
+        </radialGradient>
+
+        <radialGradient id="whiteRose" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#EAE6DC" />
+          <stop offset="60%" stop-color="#FAF9F5" />
+          <stop offset="100%" stop-color="#FFFFFF" />
+        </radialGradient>
+
+        <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+      </defs>
+
+      <!-- Base Wall & Subtle Studio Backdrop -->
+      <rect width="450" height="900" fill="url(#bgWall)" />
+
+      <!-- Soft Top Drapery Valance Shadow -->
+      <path d="M0,0 L450,0 L450,150 Q225,185 0,150 Z" fill="#F3EDE0" opacity="0.55" />
+
+      <!-- Subtle White Wooden Wedding Arch / Ladder Behind Curtains -->
+      <g opacity="0.55" filter="url(#softBlur)">
+        <!-- Left & Right Arch Poles -->
+        <line x1="125" y1="190" x2="95" y2="620" stroke="#FFFFFF" stroke-width="11" />
+        <line x1="315" y1="145" x2="345" y2="620" stroke="#FFFFFF" stroke-width="11" />
+        <!-- Horizontal White Slats Behind Couple -->
+        <rect x="85" y="340" width="275" height="9" fill="#FFFFFF" opacity="0.85" />
+        <rect x="80" y="395" width="285" height="9" fill="#FFFFFF" opacity="0.85" />
+        <rect x="75" y="518" width="300" height="14" fill="#EAE4D8" opacity="0.65" />
+        <rect x="75" y="526" width="300" height="8" fill="#FFFFFF" opacity="0.9" />
+      </g>
+
+      <!-- Blurred Top-Right Arch Florals (Behind "THE WEDDING / Hendrik & Nor") -->
+      <g opacity="0.45" filter="url(#softBlur)">
+        <!-- Eucalyptus & Blush Rose Cluster Top Right -->
+        <ellipse cx="332" cy="146" rx="28" ry="24" fill="url(#blushRose)" />
+        <ellipse cx="295" cy="175" rx="22" ry="18" fill="#FAF6F0" />
+        <g fill="#B9C4B6">
+          <ellipse cx="270" cy="168" rx="9" ry="14" transform="rotate(-35 270 168)" />
+          <ellipse cx="282" cy="195" rx="10" ry="13" transform="rotate(20 282 195)" />
+          <ellipse cx="358" cy="168" rx="9" ry="15" transform="rotate(40 358 168)" />
+          <ellipse cx="385" cy="175" rx="11" ry="14" transform="rotate(55 385 175)" />
+          <ellipse cx="408" cy="188" rx="10" ry="14" transform="rotate(25 408 188)" />
+        </g>
+      </g>
+
+      <!-- Curtain Rod Line (Subtle) -->
+      <line x1="0" y1="198" x2="450" y2="198" stroke="#EDE9E0" stroke-width="2" />
+
+      <!-- LEFT SHEER WHITE CHIFFON CURTAIN -->
+      <g>
+        <!-- Upper Draped Curtain Panel -->
+        <path d="M-10,196 L158,198 Q128,335 45,452 Q22,452 -10,445 Z" fill="url(#sheerCurtain)" />
+        <!-- Fold Lines Upper Left -->
+        <path d="M22,197 Q20,330 36,450" stroke="url(#curtainFold)" stroke-width="5" fill="none" />
+        <path d="M68,197 Q58,335 44,450" stroke="#EAE5DC" stroke-width="2.5" fill="none" opacity="0.7" />
+        <path d="M115,198 Q92,330 50,450" stroke="#EAE5DC" stroke-width="2" fill="none" opacity="0.65" />
+
+        <!-- Lower Flowing Curtain Skirt Left -->
+        <path d="M35,452 L55,452 Q98,645 108,855 Q52,862 -12,855 L-12,450 Z" fill="url(#sheerCurtain)" />
+        <!-- Delicate Chiffon Folds Lower Left -->
+        <path d="M40,454 Q25,650 10,854" stroke="#E6E1D6" stroke-width="2.5" fill="none" opacity="0.65" />
+        <path d="M46,454 Q52,650 48,856" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.85" />
+        <path d="M52,454 Q76,650 82,855" stroke="#E5E0D5" stroke-width="2" fill="none" opacity="0.6" />
+        <!-- Knot Tie Left -->
+        <rect x="30" y="446" width="28" height="12" rx="6" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1" />
+      </g>
+
+      <!-- RIGHT SHEER WHITE CHIFFON CURTAIN -->
+      <g>
+        <!-- Upper Draped Curtain Panel -->
+        <path d="M322,198 L460,196 L460,455 Q426,462 404,460 Q352,340 322,198 Z" fill="url(#sheerCurtain)" />
+        <!-- Fold Lines Upper Right -->
+        <path d="M356,198 Q376,335 406,458" stroke="#EAE5DC" stroke-width="2" fill="none" opacity="0.65" />
+        <path d="M396,198 Q404,335 412,458" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.85" />
+        <path d="M432,197 Q428,335 418,458" stroke="#E7E2D8" stroke-width="2.5" fill="none" opacity="0.65" />
+
+        <!-- Lower Flowing Curtain Skirt Right -->
+        <path d="M402,458 L424,458 L462,620 L462,856 Q396,862 342,852 Q368,650 402,458 Z" fill="url(#sheerCurtain)" />
+        <!-- Delicate Chiffon Folds Lower Right -->
+        <path d="M406,460 Q384,655 368,852" stroke="#E6E1D6" stroke-width="2" fill="none" opacity="0.6" />
+        <path d="M413,460 Q408,655 405,855" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.85" />
+        <path d="M420,460 Q435,655 442,854" stroke="#E6E1D6" stroke-width="2.5" fill="none" opacity="0.65" />
+        <!-- Knot Tie Right -->
+        <rect x="398" y="452" width="28" height="12" rx="6" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1" />
+      </g>
+
+      <!-- LEFT CURTAIN FLORAL TIEBACK (Soft Blush Rose + Sage Eucalyptus) -->
+      <g opacity="0.72">
+        <!-- Stems -->
+        <path d="M44,448 Q68,365 112,285" stroke="#A9B5A5" stroke-width="1.6" fill="none" />
+        <path d="M44,448 Q28,378 8,335" stroke="#A9B5A5" stroke-width="1.5" fill="none" />
+        <!-- Sage Leaves -->
+        <g fill="#C2CEC0">
+          <ellipse cx="96" cy="302" rx="8" ry="13" transform="rotate(35 96 302)" />
+          <ellipse cx="114" cy="292" rx="6" ry="11" transform="rotate(52 114 292)" />
+          <ellipse cx="82" cy="322" rx="9" ry="13" transform="rotate(-22 82 322)" />
+          <ellipse cx="16" cy="348" rx="8" ry="12" transform="rotate(-38 16 348)" />
+          <ellipse cx="48" cy="408" rx="11" ry="14" transform="rotate(-18 48 408)" />
+          <ellipse cx="64" cy="418" rx="10" ry="13" transform="rotate(28 64 418)" />
+          <ellipse cx="38" cy="428" rx="9" ry="12" transform="rotate(-32 38 428)" />
+        </g>
+        <!-- Pale Blush Rose -->
+        <g transform="translate(65, 345)">
+          <circle cx="0" cy="0" r="28" fill="url(#blushRose)" />
+          <path d="M-16,-6 Q0,-22 16,-6 Q22,12 0,18 Q-20,12 -16,-6 Z" fill="#F8E5E1" opacity="0.8" />
+          <path d="M-10,-3 Q0,-13 10,-3 Q12,7 0,10 Q-12,7 -10,-3 Z" fill="#F4D5CF" opacity="0.85" />
+          <path d="M-5,-1 Q0,-6 5,-1 Q6,4 0,5 Q-6,4 -5,-1 Z" fill="#EFC5BD" />
+        </g>
+      </g>
+
+      <!-- RIGHT CURTAIN FLORAL TIEBACK (White Rose + Eucalyptus Sprigs) -->
+      <g opacity="0.72">
+        <!-- Eucalyptus Tall Stems -->
+        <path d="M412,452 Q408,355 418,248" stroke="#A5B2A2" stroke-width="1.6" fill="none" />
+        <path d="M410,452 Q368,382 332,315" stroke="#A5B2A2" stroke-width="1.5" fill="none" />
+        <!-- Round Dollar Eucalyptus Leaves -->
+        <g fill="#C0CCC0">
+          <circle cx="418" cy="252" r="10" />
+          <ellipse cx="404" cy="272" rx="11" ry="9" transform="rotate(-20 404 272)" />
+          <ellipse cx="428" cy="285" rx="11" ry="9" transform="rotate(20 428 285)" />
+          <ellipse cx="402" cy="306" rx="12" ry="10" transform="rotate(-15 402 306)" />
+          <ellipse cx="428" cy="322" rx="11" ry="9" transform="rotate(25 428 322)" />
+
+          <ellipse cx="336" cy="322" rx="8" ry="11" transform="rotate(-35 336 322)" />
+          <ellipse cx="355" cy="336" rx="9" ry="11" transform="rotate(15 355 336)" />
+          <ellipse cx="345" cy="356" rx="9" ry="11" transform="rotate(-30 345 356)" />
+          <ellipse cx="372" cy="368" rx="9" ry="11" transform="rotate(25 372 368)" />
+          <ellipse cx="395" cy="422" rx="10" ry="13" transform="rotate(-25 395 422)" />
+          <ellipse cx="424" cy="426" rx="10" ry="13" transform="rotate(28 424 426)" />
+        </g>
+        <!-- Soft White Rose -->
+        <g transform="translate(402, 378)">
+          <circle cx="0" cy="0" r="26" fill="url(#whiteRose)" />
+          <path d="M-15,-5 Q0,-19 15,-5 Q19,10 0,16 Q-18,10 -15,-5 Z" fill="#F2EFE8" />
+          <path d="M-8,-2 Q0,-10 8,-2 Q10,6 0,9 Q-10,6 -8,-2 Z" fill="#E8E3D9" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- TOP TYPOGRAPHY SECTION (Exact Match to Reference Order & Proportions) -->
+    <div class="relative z-20 pt-7 sm:pt-9 px-6 text-center select-none">
+      <!-- 1. WELCOME TO -->
+      <p class="font-geometric text-[#111111] text-[18px] sm:text-[20px] font-normal tracking-[0.12em] uppercase leading-tight">
+        WELCOME TO
+      </p>
+
+      <!-- 2. THE WEDDING -->
+      <h1 class="font-geometric text-[#111111] text-[33px] sm:text-[37px] font-normal tracking-[0.06em] uppercase leading-tight mt-0.5">
+        THE WEDDING
+      </h1>
+
+      <!-- 3. REAL-TIME COUNTDOWN TIMER (113:03:31:01 + HARI JAM MNT DTK) -->
+      <div class="mt-2 sm:mt-2.5 flex justify-center items-baseline text-[#111111]">
+        <div class="inline-grid grid-cols-7 items-center text-center">
+          <!-- HARI -->
+          <div class="flex flex-col items-center">
+            <span id="cd-days" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">113</span>
+            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#222222]">HARI</span>
+          </div>
+          <span class="font-serifnum font-semibold text-[23px] sm:text-[25px] leading-none -mt-3 px-0.5">:</span>
+
+          <!-- JAM -->
+          <div class="flex flex-col items-center">
+            <span id="cd-hours" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">03</span>
+            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#222222]">JAM</span>
+          </div>
+          <span class="font-serifnum font-semibold text-[23px] sm:text-[25px] leading-none -mt-3 px-0.5">:</span>
+
+          <!-- MNT -->
+          <div class="flex flex-col items-center">
+            <span id="cd-minutes" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">31</span>
+            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#222222]">MNT</span>
+          </div>
+          <span class="font-serifnum font-semibold text-[23px] sm:text-[25px] leading-none -mt-3 px-0.5">:</span>
+
+          <!-- DTK -->
+          <div class="flex flex-col items-center">
+            <span id="cd-seconds" class="font-serifnum countdown-digits font-semibold text-[25px] sm:text-[27px] leading-none tracking-wider">01</span>
+            <span class="font-serifnum text-[8.5px] sm:text-[9.5px] tracking-[0.12em] uppercase mt-1 text-[#222222]">DTK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Hendrik & Nor (Classic Calligraphy Script) -->
+      <h2 class="font-script text-[#111111] text-[42px] sm:text-[46px] leading-[1.08] mt-2 sm:mt-3 tracking-wide">
+        Hendrik &amp; Nor
+      </h2>
+
+      <!-- 5. Minggu, 28 Maret 2027 -->
+      <p class="font-geometric text-[#111111] text-[17.5px] sm:text-[19px] font-normal tracking-[0.02em] mt-1">
+        Minggu, 28 Maret 2027
+      </p>
+    </div>
+
+    <!-- CENTER & BOTTOM ILLUSTRATION: MUSLIM COUPLE + WHITE LILY BOUQUET + ENVELOPE + BUTTON -->
+    <div class="relative z-20 flex-1 flex flex-col justify-end items-center w-full min-h-0">
+
+      <!-- Master Custom Watercolor SVG: Muslim Couple + Lush White Lily Bouquet -->
+      <svg class="w-full max-w-[430px] h-auto max-h-[66dvh] mx-auto select-none pointer-events-none" viewBox="0 0 440 560" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Cheek Blush Radial Gradients -->
+          <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E99695" stop-opacity="0.62" />
+            <stop offset="65%" stop-color="#F2B5B4" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#FCE3DA" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Skin Soft Gradient -->
+          <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FBE5DC" />
+            <stop offset="100%" stop-color="#F6D5C9" />
+          </linearGradient>
+
+          <!-- Groom Sarong / Pants Soft Grey-White -->
+          <linearGradient id="sarongTone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E7E7E7" />
+            <stop offset="45%" stop-color="#F4F4F4" />
+            <stop offset="100%" stop-color="#FFFFFF" />
+          </linearGradient>
+
+          <!-- White Lily Petal Watercolor -->
+          <linearGradient id="lilyPetal" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="68%" stop-color="#FAF8EE" />
+            <stop offset="100%" stop-color="#E7E6CF" />
+          </linearGradient>
+
+          <linearGradient id="lilyCenter" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#C8D69B" />
+            <stop offset="60%" stop-color="#F1F0D2" />
+            <stop offset="100%" stop-color="#FFFFFF" />
+          </linearGradient>
+
+          <!-- Leaf Watercolor Gradients -->
+          <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5E7B57" />
+            <stop offset="100%" stop-color="#3E583A" />
+          </linearGradient>
+
+          <linearGradient id="leafSage" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#96AC8E" />
+            <stop offset="100%" stop-color="#6F8A6B" />
+          </linearGradient>
+
+          <linearGradient id="lilyBud" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DCE3BE" />
+            <stop offset="50%" stop-color="#BAC894" />
+            <stop offset="100%" stop-color="#879E69" />
+          </linearGradient>
+
+          <!-- Tulle Veil Pearl Stipple Pattern -->
+          <pattern id="veilDots" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="4" r="0.85" fill="#B8B8B8" opacity="0.55" />
+            <circle cx="9" cy="9" r="0.7" fill="#FFFFFF" opacity="0.9" />
+            <circle cx="8" cy="2" r="0.65" fill="#C8C8C8" opacity="0.45" />
+          </pattern>
+        </defs>
+
+        <!-- ======================================================= -->
+        <!-- GROOM ILLUSTRATION (LEFT: Peci, White Baju Koko, Smile) -->
+        <!-- ======================================================= -->
+        <g id="groom-character" transform="translate(5, 8)">
+          <!-- Lower Sarung / Pants -->
+          <path d="M126,282 L198,282 L201,422 L123,422 Z" fill="url(#sarongTone)" stroke="#DCDCDC" stroke-width="1" />
+          <!-- Soft Shadow under Koko Hem -->
+          <path d="M125,284 Q162,296 199,284 L199,302 Q162,312 125,302 Z" fill="#DCDCDC" opacity="0.55" />
+
+          <!-- Neck -->
+          <path d="M150,124 L174,124 L176,144 L148,144 Z" fill="#F3C9BC" />
+          <path d="M150,126 Q162,135 174,126" fill="none" stroke="#E4B3A5" stroke-width="2" />
+
+          <!-- Ears -->
+          <ellipse cx="132" cy="96" rx="5.5" ry="8" fill="url(#skinTone)" stroke="#6A5B56" stroke-width="0.9" />
+          <path d="M131,94 Q133,96 131,99" stroke="#8C736B" stroke-width="0.8" fill="none" />
+          <ellipse cx="192" cy="96" rx="5.5" ry="8" fill="url(#skinTone)" stroke="#6A5B56" stroke-width="0.9" />
+          <path d="M193,94 Q191,96 193,99" stroke="#8C736B" stroke-width="0.8" fill="none" />
+
+          <!-- Head / Face -->
+          <path d="M135,68 Q134,128 162,130 Q190,128 189,68 Z" fill="url(#skinTone)" stroke="#7D6B65" stroke-width="0.8" />
+
+          <!-- Rosy Cheeks -->
+          <circle cx="144" cy="103" r="11" fill="url(#cheekBlush)" />
+          <circle cx="180" cy="103" r="11" fill="url(#cheekBlush)" />
+
+          <!-- Eyebrows -->
+          <path d="M142,81 Q148,77 155,80" stroke="#2B2625" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M169,80 Q176,77 182,81" stroke="#2B2625" stroke-width="1.6" stroke-linecap="round" fill="none" />
+
+          <!-- Happy Curved Smiling Eyes (^ ^) -->
+          <path d="M143,91 Q149,85 155,91" stroke="#231F20" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M144,92 Q149,88 154,92" stroke="#231F20" stroke-width="0.7" opacity="0.4" fill="none" />
+
+          <path d="M169,91 Q175,85 181,91" stroke="#231F20" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M170,92 Q175,88 180,92" stroke="#231F20" stroke-width="0.7" opacity="0.4" fill="none" />
+
+          <!-- Cute Tiny Nose -->
+          <path d="M161,96 Q159,100 162,101" stroke="#6E5850" stroke-width="1.1" stroke-linecap="round" fill="none" />
+
+          <!-- Gentle Smile -->
+          <path d="M156,108 Q162,113 168,108" stroke="#5A4640" stroke-width="1.2" stroke-linecap="round" fill="none" />
+
+          <!-- Subtle Neat Chin Goatee / Beard Strokes (Exact match to reference) -->
+          <g stroke="#2C2726" stroke-width="0.95" stroke-linecap="round" opacity="0.82">
+            <line x1="155" y1="126" x2="155" y2="129.5" />
+            <line x1="157.5" y1="126.5" x2="157.5" y2="130.5" />
+            <line x1="160" y1="127" x2="160" y2="131" />
+            <line x1="162" y1="127" x2="162" y2="131.2" />
+            <line x1="164" y1="127" x2="164" y2="131" />
+            <line x1="166.5" y1="126.5" x2="166.5" y2="130.5" />
+            <line x1="169" y1="126" x2="169" y2="129.5" />
+          </g>
+
+          <!-- Sideburns & Hair Peek -->
+          <path d="M135,70 L137,88 L134,84 Z" fill="#1C1B1B" />
+          <path d="M189,70 L187,88 L190,84 Z" fill="#1C1B1B" />
+
+          <!-- Black Songkok / Peci (Velvet Curved Top) -->
+          <path d="M134,74 L134,50 Q135,34 162,34 Q189,34 190,50 L190,74 Q162,65 134,74 Z" fill="#1C1C1C" />
+          <path d="M134,74 Q162,65 190,74" stroke="#0F0F0F" stroke-width="1.5" fill="none" />
+
+          <!-- White Baju Koko Torso -->
+          <path d="M122,152 Q140,141 148,139 L176,139 Q184,141 202,152 L202,286 Q162,292 122,286 Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1.15" />
+
+          <!-- Mandarin / Shanghai Collar -->
+          <path d="M147,136 Q162,149 177,136 L179,144 Q162,157 145,144 Z" fill="#FFFFFF" stroke="#9B9B9B" stroke-width="1.1" />
+          <!-- Button Placket & 3 Small Buttons -->
+          <rect x="159.5" y="149" width="5" height="44" fill="#FFFFFF" stroke="#B2B2B2" stroke-width="0.9" />
+          <circle cx="162" cy="157" r="1.3" fill="#8E8E8E" />
+          <circle cx="162" cy="169" r="1.3" fill="#8E8E8E" />
+          <circle cx="162" cy="181" r="1.3" fill="#8E8E8E" />
+
+          <!-- Left & Right Long Sleeves (Bringing Hands Together Politely) -->
+          <path d="M122,152 L104,225 Q103,234 110,242 L139,279 L150,266 L127,228 L125,182" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.2" stroke-linejoin="round" />
+          <path d="M202,152 L220,225 Q221,234 214,242 L185,279 L174,266 L197,228 L199,182" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.2" stroke-linejoin="round" />
+
+          <!-- Subtle Sketch Seam Lines on Shoulders -->
+          <path d="M123,153 L126,225" stroke="#B5B5B5" stroke-width="1.1" fill="none" />
+          <path d="M201,153 L198,225" stroke="#B5B5B5" stroke-width="1.1" fill="none" />
+
+          <!-- Clasped Polite Hands in Front -->
+          <g transform="translate(142, 265)">
+            <ellipse cx="14" cy="11" rx="14" ry="8.5" fill="#F8D8CC" stroke="#D9B2A4" stroke-width="0.9" />
+            <ellipse cx="25" cy="12" rx="14" ry="8.5" fill="#FCE0D5" stroke="#D9B2A4" stroke-width="0.9" />
+            <path d="M18,9 L29,9 M17,13 L30,13 M19,17 L28,17" stroke="#DFB6A8" stroke-width="0.9" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- BRIDE ILLUSTRATION (RIGHT: White Hijab, Pearl Veil, Bouquet)    -->
+        <!-- =============================================================== -->
+        <g id="bride-character" transform="translate(10, 12)">
+          <!-- Back Sheer Tulle Veil Draping Behind Shoulders -->
+          <path d="M276,72 Q242,76 230,165 L216,298 Q228,315 245,308 L308,308 Q325,315 337,298 L322,165 Q310,76 276,72 Z" fill="#F7F7F7" opacity="0.76" stroke="#DCDCDC" stroke-width="0.9" />
+          <path d="M276,72 Q242,76 230,165 L216,298 Q228,315 245,308 L308,308 Q325,315 337,298 L322,165 Q310,76 276,72 Z" fill="url(#veilDots)" />
+
+          <!-- Lower Dress Under-Skirt -->
+          <rect x="244" y="375" width="64" height="55" fill="#EAEAEA" />
+
+          <!-- White Muslimah Gamis / Wedding Dress -->
+          <path d="M242,165 Q276,156 310,165 L328,382 Q276,392 224,382 Z" fill="#FFFFFF" stroke="#DFDFDF" stroke-width="1" />
+
+          <!-- Delicate Grey Floral Embroidery Running Vertically Down Dress Center -->
+          <g transform="translate(276, 266)" fill="#B4B4B4" opacity="0.85">
+            <!-- Vertical Stem Accent -->
+            <g id="dress-flower-unit">
+              <circle cx="0" cy="0" r="1.6" fill="#999999" />
+              <ellipse cx="0" cy="-5" rx="1.6" ry="3" />
+              <ellipse cx="0" cy="5" rx="1.6" ry="3" />
+              <ellipse cx="-5" cy="0" rx="3" ry="1.6" />
+              <ellipse cx="5" cy="0" rx="3" ry="1.6" />
+              <ellipse cx="-3.5" cy="-3.5" rx="2.2" ry="1.2" transform="rotate(45 -3.5 -3.5)" />
+              <ellipse cx="3.5" cy="-3.5" rx="2.2" ry="1.2" transform="rotate(-45 3.5 -3.5)" />
+              <ellipse cx="-3.5" cy="3.5" rx="2.2" ry="1.2" transform="rotate(-45 -3.5 3.5)" />
+              <ellipse cx="3.5" cy="3.5" rx="2.2" ry="1.2" transform="rotate(45 3.5 3.5)" />
+            </g>
+            <use href="#dress-flower-unit" y="16" />
+            <use href="#dress-flower-unit" y="32" />
+            <use href="#dress-flower-unit" y="48" />
+            <use href="#dress-flower-unit" y="64" />
+            <use href="#dress-flower-unit" y="80" />
+            <use href="#dress-flower-unit" y="96" />
+          </g>
+
+          <!-- Hijab Chest Coverage -->
+          <path d="M244,122 Q242,175 276,184 Q310,175 308,122 Q298,82 276,82 Q254,82 244,122 Z" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1.1" />
+          <!-- Soft Hijab Drape Folds -->
+          <path d="M250,148 Q276,164 302,148" stroke="#E6E6E6" stroke-width="1.3" fill="none" />
+          <path d="M246,160 Q276,178 306,160" stroke="#EBEBEB" stroke-width="1.2" fill="none" />
+
+          <!-- Inner Hijab Headscarf Frame -->
+          <circle cx="276" cy="112" r="29" fill="#F9F9F9" stroke="#DDDDDD" stroke-width="1" />
+          <!-- Inner Underscarf (Ciput) Forehead Curve -->
+          <path d="M253,104 Q276,89 299,104 Q288,92 276,92 Q264,92 253,104 Z" fill="#EFEFEF" stroke="#D2D2D2" stroke-width="0.8" />
+
+          <!-- Bride Face -->
+          <path d="M254,104 Q253,138 276,140 Q299,138 298,104 Q288,95 276,95 Q264,95 254,104 Z" fill="url(#skinTone)" stroke="#CFA89B" stroke-width="0.8" />
+
+          <!-- Bride Rosy Cheeks -->
+          <circle cx="261" cy="121" r="9.5" fill="url(#cheekBlush)" />
+          <circle cx="291" cy="121" r="9.5" fill="url(#cheekBlush)" />
+
+          <!-- Bride Eyebrows -->
+          <path d="M260,104 Q265,101 270,103" stroke="#4A3B36" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <path d="M282,103 Q287,101 292,104" stroke="#4A3B36" stroke-width="1.2" stroke-linecap="round" fill="none" />
+
+          <!-- Bride Happy Smiling Eyes (^ ^) -->
+          <path d="M260,112 Q265,106.5 270,112" stroke="#231F20" stroke-width="1.65" stroke-linecap="round" fill="none" />
+          <path d="M282,112 Q287,106.5 292,112" stroke="#231F20" stroke-width="1.65" stroke-linecap="round" fill="none" />
+
+          <!-- Cute Tiny Nose & Sweet Smile -->
+          <path d="M276,115 Q274.5,118 276.5,119" stroke="#7A625A" stroke-width="1" stroke-linecap="round" fill="none" />
+          <path d="M272,124 Q276,127.5 280,124" stroke="#6B5149" stroke-width="1.15" stroke-linecap="round" fill="none" />
+
+          <!-- Pearl Crown / Headpiece Dots on Top of Hijab -->
+          <path d="M254,84 Q276,74 298,84" stroke="#E5E5E5" stroke-width="2" stroke-dasharray="1.5 3.5" stroke-linecap="round" fill="none" />
+
+          <!-- Sheer Veil Side Folds -->
+          <path d="M248,96 Q234,165 224,295" stroke="#D8D8D8" stroke-width="0.9" stroke-dasharray="2 3" fill="none" />
+          <path d="M304,96 Q318,165 328,295" stroke="#D8D8D8" stroke-width="0.9" stroke-dasharray="2 3" fill="none" />
+
+          <!-- Colorful Hand Bouquet Held by Bride (Red, Pink, Yellow Tulips/Roses + Green Stems) -->
+          <g id="bride-mini-bouquet">
+            <!-- Green Lower Stems Below Hands -->
+            <g stroke="#4E6F44" stroke-width="1.7" stroke-linecap="round">
+              <line x1="276" y1="232" x2="269" y2="274" />
+              <line x1="276" y1="232" x2="273" y2="277" />
+              <line x1="276" y1="232" x2="276" y2="278" />
+              <line x1="276" y1="232" x2="280" y2="276" />
+              <line x1="276" y1="232" x2="284" y2="273" />
+            </g>
+
+            <!-- Upper Stems & Leaves -->
+            <g stroke="#587D4B" stroke-width="1.6" fill="none">
+              <path d="M276,225 Q262,204 252,186" />
+              <path d="M276,225 Q268,198 265,178" />
+              <path d="M276,225 L276,174" />
+              <path d="M276,225 Q285,198 289,180" />
+              <path d="M276,225 Q292,206 300,190" />
+            </g>
+            <!-- Green Bouquet Leaves -->
+            <path d="M268,218 Q252,206 255,195 Q266,204 272,216 Z" fill="#638A53" />
+            <path d="M283,218 Q299,206 296,195 Q285,204 279,216 Z" fill="#638A53" />
+            <path d="M276,216 Q272,196 278,190 Q283,200 278,216 Z" fill="#779E64" />
+
+            <!-- Colorful Tiny Blooms (Matching Reference: Coral Red, Sunny Yellow, Rose Pink) -->
+            <!-- Top Left Pink-Red Tulip -->
+            <g transform="translate(251, 184) rotate(-24)">
+              <path d="M-5,2 Q-6,-7 0,-8 Q6,-7 5,2 Q0,6 -5,2 Z" fill="#DE6872" />
+              <path d="M-3,1 Q0,-5 3,1" fill="#F2949C" />
+            </g>
+            <!-- Upper Center-Left Red-Pink Flower -->
+            <g transform="translate(265, 176) rotate(-10)">
+              <circle cx="0" cy="0" r="5.5" fill="#DF636D" />
+              <circle cx="0" cy="0" r="2.2" fill="#F9D57E" />
+            </g>
+            <!-- Center Tall Pink Bloom -->
+            <g transform="translate(276, 173)">
+              <path d="M-5,3 Q-6,-6 0,-7 Q6,-6 5,3 Z" fill="#E67A89" />
+              <circle cx="0" cy="-2" r="2" fill="#FBE094" />
+            </g>
+            <!-- Upper Right Yellow Flower -->
+            <g transform="translate(289, 179) rotate(14)">
+              <circle cx="0" cy="0" r="6" fill="#F4CC4C" />
+              <circle cx="0" cy="0" r="2.5" fill="#DF9628" />
+            </g>
+            <!-- Lower Left Yellow Bloom -->
+            <g transform="translate(258, 196)">
+              <circle cx="0" cy="0" r="5" fill="#F5D259" />
+              <circle cx="0" cy="0" r="2" fill="#E39D34" />
+            </g>
+            <!-- Center Yellow Rose -->
+            <g transform="translate(280, 195)">
+              <circle cx="0" cy="0" r="5.2" fill="#F4CB48" />
+              <path d="M-2.5,-1 Q0,-3.5 2.5,-1 Q3,2 0,2.5 Q-3,2 -2.5,-1 Z" fill="#D98B26" />
+            </g>
+            <!-- Center Coral Bloom -->
+            <g transform="translate(270, 190)">
+              <circle cx="0" cy="0" r="5" fill="#D95B66" />
+              <circle cx="0" cy="0" r="1.8" fill="#FAD97F" />
+            </g>
+            <!-- Far Right Coral-Red Tulip -->
+            <g transform="translate(300, 191) rotate(26)">
+              <path d="M-5,2 Q-6,-6 0,-7 Q6,-6 5,2 Q0,5 -5,2 Z" fill="#DD646E" />
+            </g>
+            <!-- Ribbon Tie -->
+            <rect x="271" y="224" width="10" height="4" rx="1.5" fill="#F4C2C2" />
+          </g>
+
+          <!-- Bride White Sleeves & Hands Holding the Bouquet -->
+          <!-- Left Sleeve curving up to center -->
+          <path d="M242,168 L232,226 Q231,236 242,238 L269,238 L269,222 L248,220 L248,185" fill="#FFFFFF" stroke="#B5B5B5" stroke-width="1.15" stroke-linejoin="round" />
+          <!-- Right Sleeve curving up to center -->
+          <path d="M310,168 L320,226 Q321,236 310,238 L283,238 L283,222 L304,220 L304,185" fill="#FFFFFF" stroke="#B5B5B5" stroke-width="1.15" stroke-linejoin="round" />
+          <!-- Scalloped Cuff Trim -->
+          <path d="M268,222 Q270,226 268,230 Q270,234 268,238" stroke="#BCBCBC" stroke-width="1" fill="none" />
+          <path d="M284,222 Q282,226 284,230 Q282,234 284,238" stroke="#BCBCBC" stroke-width="1" fill="none" />
+
+          <!-- Bride Hands Clasped Around Stems -->
+          <ellipse cx="276" cy="228" rx="8.5" ry="5.5" fill="#FBE0D6" stroke="#D9B2A4" stroke-width="0.9" />
+          <ellipse cx="276" cy="235" rx="8" ry="5" fill="#F8D6CA" stroke="#D9B2A4" stroke-width="0.9" />
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- LUSH WATERCOLOR WHITE LILY, ROSE & EUCALYPTUS BOUQUET (BOTTOM)  -->
+        <!-- =============================================================== -->
+        <g id="foreground-lily-bouquet" transform="translate(0, 12)">
+          <!-- Bottom Bouquet Green Stems Peeking Below Pill Button -->
+          <g stroke-linecap="round">
+            <path d="M215,495 L202,555" stroke="#536E49" stroke-width="4" />
+            <path d="M220,495 L212,556" stroke="#6B875E" stroke-width="3.5" />
+            <path d="M225,495 L222,556" stroke="#47613E" stroke-width="4.5" />
+            <path d="M230,495 L233,556" stroke="#68835B" stroke-width="3.8" />
+            <path d="M235,495 L244,555" stroke="#4E6844" stroke-width="4" />
+            <path d="M240,495 L254,554" stroke="#7A946D" stroke-width="3.2" />
+          </g>
+
+          <!-- Background Foliage, Eucalyptus Sprigs & Unopened Lily Buds -->
+          <g>
+            <!-- Tall Left Lily Buds (Reaching up toward groom's sarong) -->
+            <path d="M185,390 L152,302" stroke="#6D875F" stroke-width="2.2" fill="none" />
+            <path d="M152,302 Q142,278 147,264 Q158,274 156,298 Z" fill="url(#lilyBud)" />
+            <path d="M192,382 L185,292" stroke="#6D875F" stroke-width="2.4" fill="none" />
+            <path d="M185,292 Q176,265 182,250 Q194,264 190,290 Z" fill="url(#lilyBud)" />
+
+            <!-- Right White Stock / Snapdragons Reaching Up -->
+            <path d="M262,385 L284,295" stroke="#6F8A64" stroke-width="2" fill="none" />
+            <g fill="#F8F7F0" stroke="#DCDAD0" stroke-width="0.5">
+              <circle cx="283" cy="298" r="5" />
+              <circle cx="279" cy="308" r="6" />
+              <circle cx="286" cy="316" r="5.5" />
+              <circle cx="276" cy="324" r="6.5" />
+              <circle cx="283" cy="334" r="6" />
+            </g>
+
+            <!-- Right Green Lily Bud -->
+            <path d="M278,415 L306,362" stroke="#68845B" stroke-width="2.2" fill="none" />
+            <path d="M306,362 Q308,340 318,334 Q322,350 310,366 Z" fill="url(#lilyBud)" />
+
+            <!-- Left & Right Eucalyptus Sprigs -->
+            <g fill="url(#leafSage)" opacity="0.92">
+              <!-- Left Outer Leaves -->
+              <ellipse cx="115" cy="378" rx="14" ry="8" transform="rotate(28 115 378)" />
+              <ellipse cx="102" cy="402" rx="15" ry="9" transform="rotate(12 102 402)" />
+              <ellipse cx="94" cy="435" rx="16" ry="9" transform="rotate(-14 94 435)" />
+              <ellipse cx="106" cy="468" rx="15" ry="8.5" transform="rotate(-28 106 468)" />
+              <ellipse cx="122" cy="495" rx="14" ry="8" transform="rotate(-38 122 495)" />
+              <ellipse cx="144" cy="518" rx="13" ry="7.5" transform="rotate(-45 144 518)" />
+
+              <!-- Right Outer Leaves -->
+              <ellipse cx="328" cy="384" rx="14" ry="8.5" transform="rotate(-28 328 384)" />
+              <ellipse cx="348" cy="412" rx="15" ry="9" transform="rotate(-12 348 412)" />
+              <ellipse cx="358" cy="442" rx="16" ry="9" transform="rotate(16 358 442)" />
+              <ellipse cx="342" cy="474" rx="15" ry="8.5" transform="rotate(26 342 474)" />
+              <ellipse cx="322" cy="502" rx="14" ry="8" transform="rotate(38 322 502)" />
+              <ellipse cx="298" cy="522" rx="13" ry="7.5" transform="rotate(45 298 522)" />
+            </g>
+
+            <!-- Deep Green Lily Lanceolate Leaves Behind Flowers -->
+            <g fill="url(#leafDark)">
+              <path d="M190,410 Q145,355 128,335 Q158,345 198,395 Z" />
+              <path d="M210,395 Q218,335 234,312 Q238,348 222,398 Z" />
+              <path d="M168,448 Q118,452 98,472 Q132,475 175,462 Z" />
+              <path d="M275,445 Q325,448 345,468 Q312,472 268,458 Z" />
+              <path d="M215,465 Q195,415 205,382 Q225,415 228,465 Z" />
+              <path d="M180,492 Q145,515 135,536 Q168,522 195,498 Z" />
+              <path d="M265,492 Q300,515 310,536 Q278,522 250,498 Z" />
+            </g>
+          </g>
+
+          <!-- Soft White Roses Tucked Between Lilies -->
+          <!-- Left Cream Rose -->
+          <g transform="translate(115, 418)">
+            <circle cx="0" cy="0" r="24" fill="#FAF8F0" stroke="#E5E1D3" stroke-width="0.8" />
+            <path d="M-14,-4 Q0,-18 14,-4 Q18,10 0,15 Q-17,10 -14,-4 Z" fill="#F2EEDF" />
+            <path d="M-7,-2 Q0,-9 7,-2 Q9,5 0,8 Q-9,5 -7,-2 Z" fill="#E6DFC8" />
+          </g>
+
+          <!-- Center-Right Cream Rose -->
+          <g transform="translate(248, 398)">
+            <circle cx="0" cy="0" r="25" fill="#FCFBF4" stroke="#E5E1D3" stroke-width="0.8" />
+            <path d="M-15,-5 Q0,-19 15,-5 Q19,11 0,16 Q-18,11 -15,-5 Z" fill="#F3EFE0" />
+            <path d="M-8,-2 Q0,-10 8,-2 Q10,6 0,9 Q-10,6 -8,-2 Z" fill="#E6DEC5" />
+            <circle cx="0" cy="1" r="3.5" fill="#DDD2B0" />
+          </g>
+
+          <!-- Right Outer White Rose -->
+          <g transform="translate(314, 405)">
+            <circle cx="0" cy="0" r="23" fill="#FAF8F0" stroke="#E5E1D3" stroke-width="0.8" />
+            <path d="M-13,-4 Q0,-16 13,-4 Q16,9 0,14 Q-15,9 -13,-4 Z" fill="#EFEBD9" />
+          </g>
+
+          <!-- LARGE BLOOMING WHITE LILY #1 (Upper Center-Left) -->
+          <g transform="translate(188, 362)">
+            <!-- 6 Graceful Star Petals -->
+            <path d="M0,0 Q-22,-32 -48,-36 Q-34,-6 0,4 Z" fill="url(#lilyPetal)" stroke="#E4E2D3" stroke-width="0.7" />
+            <path d="M0,0 Q5,-38 22,-54 Q26,-20 4,2 Z" fill="url(#lilyPetal)" stroke="#E4E2D3" stroke-width="0.7" />
+            <path d="M0,0 Q34,-22 56,-14 Q34,10 2,4 Z" fill="url(#lilyPetal)" stroke="#E4E2D3" stroke-width="0.7" />
+            <path d="M0,0 Q32,16 44,38 Q14,30 -2,4 Z" fill="url(#lilyPetal)" stroke="#E4E2D3" stroke-width="0.7" />
+            <path d="M0,0 Q-6,36 -18,52 Q-24,22 -2,2 Z" fill="url(#lilyPetal)" stroke="#E4E2D3" stroke-width="0.7" />
+            <path d="M0,0 Q-34,12 -52,22 Q-28,-4 -2,-2 Z" fill="url(#lilyPetal)" stroke="#E4E2D3" stroke-width="0.7" />
+            <!-- Soft Chartreuse Throat & Stamens -->
+            <circle cx="0" cy="0" r="10" fill="#DCE4B8" opacity="0.65" />
+            <g stroke="#9DB06F" stroke-width="1.1" fill="none">
+              <path d="M0,0 Q-8,-12 -14,-16" />
+              <path d="M0,0 Q4,-15 8,-20" />
+              <path d="M0,0 Q14,-6 20,-6" />
+              <path d="M0,0 Q10,10 14,15" />
+            </g>
+            <g fill="#B98B48">
+              <ellipse cx="-14" cy="-16" rx="2.2" ry="1.1" transform="rotate(-30 -14 -16)" />
+              <ellipse cx="8" cy="-20" rx="2.2" ry="1.1" transform="rotate(20 8 -20)" />
+              <ellipse cx="20" cy="-6" rx="2.2" ry="1.1" transform="rotate(70 20 -6)" />
+              <ellipse cx="14" cy="15" rx="2.2" ry="1.1" transform="rotate(35 14 15)" />
+            </g>
+          </g>
+
+          <!-- LARGE BLOOMING WHITE LILY #2 (Lower Left Focal Bloom) -->
+          <g transform="translate(185, 446)">
+            <path d="M0,0 Q-10,-42 -2,-66 Q18,-36 6,0 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q-38,-22 -60,-28 Q-40,6 -2,6 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q-36,18 -52,44 Q-18,34 2,6 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q6,38 22,56 Q28,24 4,2 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q36,10 56,2 Q32,-18 4,-2 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="12" fill="#D8E2B2" opacity="0.7" />
+            <g stroke="#96AA68" stroke-width="1.1" fill="none">
+              <path d="M0,0 Q-14,-10 -22,-12" />
+              <path d="M0,0 Q-12,12 -18,18" />
+              <path d="M0,0 Q4,-16 6,-24" />
+              <path d="M0,0 Q14,4 22,2" />
+            </g>
+            <g fill="#B68742">
+              <circle cx="-22" cy="-12" r="1.8" />
+              <circle cx="-18" cy="18" r="1.8" />
+              <circle cx="6" cy="-24" r="1.8" />
+              <circle cx="22" cy="2" r="1.8" />
+            </g>
+          </g>
+
+          <!-- LARGE BLOOMING WHITE LILY #3 (Lower Right Focal Bloom Behind Envelope) -->
+          <g transform="translate(268, 456)">
+            <path d="M0,0 Q-16,-36 -18,-58 Q8,-36 6,-2 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q26,-30 50,-34 Q36,-2 4,4 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q38,8 58,24 Q26,28 2,6 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q6,36 -4,54 Q-20,26 -2,2 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <path d="M0,0 Q-32,12 -48,6 Q-28,-14 -2,-2 Z" fill="url(#lilyPetal)" stroke="#E2E0D0" stroke-width="0.8" />
+            <circle cx="0" cy="0" r="10" fill="#DCE5B7" opacity="0.7" />
+            <g stroke="#98AC6B" stroke-width="1.1" fill="none">
+              <path d="M0,0 Q12,-10 20,-14" />
+              <path d="M0,0 Q16,6 24,10" />
+              <path d="M0,0 Q-4,-14 -6,-20" />
+            </g>
+            <g fill="#B68742">
+              <circle cx="20" cy="-14" r="1.8" />
+              <circle cx="24" cy="10" r="1.8" />
+              <circle cx="-6" cy="-20" r="1.8" />
+            </g>
+          </g>
+
+          <!-- Delicate White Baby's Breath Clusters Sprinkled Across Bouquet -->
+          <g fill="#FFFFFF" opacity="0.95">
+            <circle cx="144" cy="390" r="2.2" /><circle cx="150" cy="395" r="1.8" /><circle cx="139" cy="397" r="2" />
+            <circle cx="272" cy="368" r="2.2" /><circle cx="278" cy="374" r="1.8" /><circle cx="266" cy="375" r="2" />
+            <circle cx="288" cy="418" r="2.2" /><circle cx="294" cy="423" r="1.7" /><circle cx="284" cy="426" r="2" />
+            <circle cx="148" cy="482" r="2.3" /><circle cx="155" cy="487" r="1.8" /><circle cx="143" cy="490" r="2" />
+            <circle cx="305" cy="485" r="2.1" /><circle cx="312" cy="490" r="1.8" /><circle cx="299" cy="492" r="2" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- ENVELOPE ICON + PILL BUTTON OVERLAY (Positioned Exactly Over Lower Bouquet Like Reference) -->
+      <div class="absolute bottom-[3.2dvh] sm:bottom-[3.8dvh] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center w-full px-6">
+        <!-- Animated Open-Close Envelope Icon Matching Reference Aesthetic -->
+        <div id="cover-envelope-trigger" class="mb-2.5 drop-shadow-sm env-float-wrap cursor-pointer" title="Klik untuk membuka undangan">
+          <svg width="54" height="54" viewBox="0 0 56 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="envInnerClip">
+                <rect x="4" y="2" width="48" height="51" />
+              </clipPath>
+            </defs>
+
+            <!-- Back Inside Wall of Envelope -->
+            <rect x="4" y="23" width="48" height="30" fill="#181818" fill-opacity="0.16" />
+
+            <!-- Sliding Inner Wedding Letter Card (Rises when flap opens, tucks when flap closes) -->
+            <g clip-path="url(#envInnerClip)">
+              <g class="env-letter-anim">
+                <rect x="11" y="15" width="34" height="26" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.35" />
+                <!-- Tiny Minimalist Heart & Letter Lines -->
+                <path d="M28 22.8 C28 22.8 25 20.8 25 19.3 C25 18.4 25.7 17.8 26.6 17.8 C27.2 17.8 27.7 18.1 28 18.6 C28.3 18.1 28.8 17.8 29.4 17.8 C30.3 17.8 31 18.4 31 19.3 C31 20.8 28 22.8 28 22.8 Z" fill="#111111" />
+                <line x1="18" y1="26.5" x2="38" y2="26.5" stroke="#000000" stroke-width="1.35" stroke-linecap="round" />
+                <line x1="21" y1="30" x2="35" y2="30" stroke="#000000" stroke-width="1.1" stroke-linecap="round" opacity="0.65" />
+              </g>
+            </g>
+
+            <!-- Envelope Front Pocket Backing & Crisp Geometric Fold Lines -->
+            <path d="M4 23 L28 40.5 L52 23 L52 53 L4 53 Z" fill="#FFFFFF" fill-opacity="0.72" />
+            <rect x="4" y="23" width="48" height="30" stroke="#000000" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M4 23 L28 40.5 L52 23" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M4 53 L23.5 37.2" stroke="#000000" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M52 53 L32.5 37.2" stroke="#000000" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M23.5 37.2 L25.5 34.5 H30.5 L32.5 37.2" stroke="#000000" stroke-width="1.4" stroke-linejoin="round" />
+
+            <!-- Animated Solid Black Top Triangular Flap (Opens & Closes Smoothly) -->
+            <path class="env-flap-anim" d="M4 23 L25.2 5.2 C26.8 3.9 29.2 3.9 30.8 5.2 L52 23 Z" fill="#000000" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Exact Reference "Buka Undangan" Capsule Button -->
+        <button
+          id="btn-open-invitation"
+          type="button"
+          class="animate-btn-pulse bg-[#F8F1E7] hover:bg-[#FAF8F4] active:scale-95 transition-all duration-200 text-[#000000] font-sansclean font-bold text-[15px] sm:text-[16px] tracking-[0.01em] px-11 py-2.5 min-w-[205px] rounded-full border-[1.5px] border-[#111111] shadow-[0_6px_18px_rgba(0,0,0,0.10)] cursor-pointer"
+        >
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. HALAMAN ISI UNDANGAN LENGKAP (SENADA & INTERAKTIF)     -->
+  <!-- ========================================================= -->
+  <main id="main-invitation" class="invitation-frame watercolor-paper pb-28">
+
+    <!-- MASTER REUSABLE SVG DEFINITIONS FOR BLOOMING LILY OF THE VALLEY -->
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lotvLeafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7F9F80" />
+          <stop offset="55%" stop-color="#587A5B" />
+          <stop offset="100%" stop-color="#3E5B41" />
+        </linearGradient>
+        <linearGradient id="lotvLeafLight" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#698B6C" />
+          <stop offset="100%" stop-color="#A5BFA4" />
+        </linearGradient>
+        <linearGradient id="lotvBellGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EBF2E6" />
+          <stop offset="30%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#F7F5EC" />
+        </linearGradient>
+
+        <!-- Single Nodding Scalloped Lily of the Valley White Bell Blossom -->
+        <g id="lotv-single-bell">
+          <!-- Tiny Green Calyx Cap -->
+          <path d="M-2.2,0 Q0,-2.5 2.2,0 Z" fill="#7D9B76" />
+          <!-- Delicate Scalloped Bell Corolla -->
+          <path
+            d="M-2,0 C-6.5,2 -8.5,8.5 -7.5,13 C-5.5,11.5 -4,14.5 -2.5,13.5 C-1,12.2 0,15 1.5,13.5 C3,14.5 5,11.5 7.5,13 C8.5,8.5 6.5,2 2,0 Z"
+            fill="url(#lotvBellGrad)"
+            stroke="#D6D9CC"
+            stroke-width="0.75"
+          />
+          <!-- Soft Pistil Glow Inside Bell -->
+          <circle cx="0" cy="11.5" r="1.2" fill="#DCE3A8" />
+        </g>
+
+        <!-- Complete Arching Stem of Lily of the Valley with Leaves & 5 Blooming Bells -->
+        <g id="lotv-sprig-art">
+          <!-- Two Broad Basal Leaves -->
+          <path d="M38,94 C16,78 10,44 25,20 C34,42 40,68 40,94 Z" fill="url(#lotvLeafGrad)" opacity="0.9" />
+          <path d="M40,94 C58,76 66,48 56,26 C44,44 41,70 40,94 Z" fill="url(#lotvLeafLight)" opacity="0.85" />
+          <!-- Leaf Center Veins -->
+          <path d="M39,92 Q24,62 25,24" stroke="#B7CCB6" stroke-width="0.7" fill="none" opacity="0.65" />
+          <path d="M40,92 Q54,64 55,30" stroke="#E1ECE0" stroke-width="0.7" fill="none" opacity="0.65" />
+
+          <!-- Arching Slender Flower Stem -->
+          <path d="M39,94 C37,64 44,30 74,14" stroke="#5B7D5D" stroke-width="1.65" stroke-linecap="round" fill="none" />
+
+          <!-- Little Curved Pedicels (Flower Stalks) -->
+          <path d="M42,58 Q49,57 50,62" stroke="#739472" stroke-width="1.05" fill="none" />
+          <path d="M47,44 Q55,43 56,48" stroke="#739472" stroke-width="1.05" fill="none" />
+          <path d="M54,32 Q62,31 63,36" stroke="#739472" stroke-width="1.05" fill="none" />
+          <path d="M62,22 Q69,22 70,27" stroke="#739472" stroke-width="1" fill="none" />
+          <path d="M71,15 Q77,15 78,20" stroke="#739472" stroke-width="0.95" fill="none" />
+
+          <!-- 5 Staggered Blooming White Bells -->
+          <g transform="translate(50, 62)">
+            <g class="lotv-bell lotv-bell-1"><use href="#lotv-single-bell" transform="scale(1.05)" /></g>
+          </g>
+          <g transform="translate(56, 48)">
+            <g class="lotv-bell lotv-bell-2"><use href="#lotv-single-bell" transform="scale(0.98)" /></g>
+          </g>
+          <g transform="translate(63, 36)">
+            <g class="lotv-bell lotv-bell-3"><use href="#lotv-single-bell" transform="scale(0.9)" /></g>
+          </g>
+          <g transform="translate(70, 27)">
+            <g class="lotv-bell lotv-bell-4"><use href="#lotv-single-bell" transform="scale(0.8)" /></g>
+          </g>
+          <g transform="translate(78, 20)">
+            <g class="lotv-bell lotv-bell-5"><use href="#lotv-single-bell" transform="scale(0.68)" /></g>
+          </g>
+
+          <!-- Unopened Tiny Pearl Bud at Tip -->
+          <circle cx="75" cy="13.5" r="2.2" fill="#EFF4E6" stroke="#8CA689" stroke-width="0.6" />
+
+          <!-- Delicate Dew Sparkles -->
+          <circle class="lotv-sparkle" cx="55" cy="76" r="1.4" fill="#E3D198" style="animation-delay: 0.2s;" />
+          <circle class="lotv-sparkle" cx="68" cy="48" r="1.2" fill="#E3D198" style="animation-delay: 1.3s;" />
+          <circle class="lotv-sparkle" cx="83" cy="28" r="1.1" fill="#BFD1B8" style="animation-delay: 2.1s;" />
+        </g>
+      </defs>
+    </svg>
+
+    <!-- SMOOTH SECTION TRANSITION VEIL (Triggered When Clicking Ayat, Mempelai, Acara, Ucapan) -->
+    <div id="section-transition-veil" aria-hidden="true">
+      <div class="veil-badge flex flex-col items-center text-center px-6">
+        <svg class="w-16 h-16 drop-shadow-sm" viewBox="0 0 95 100">
+          <use href="#lotv-sprig-art" />
+        </svg>
+        <span id="veil-section-label" class="font-serifnum italic text-lg text-sage-700 tracking-wide mt-1">
+          Ayat Suci &amp; Hadits
+        </span>
+      </div>
+    </div>
+
+    <!-- Floating Ambient Lily of the Valley Blossoms in Content Background -->
+    <div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[450px] h-full z-10 overflow-hidden" aria-hidden="true">
+      <svg class="floating-lotv-bell absolute top-8 left-[10%] w-4 h-4 opacity-0" style="animation-delay: 0.5s; animation-duration: 10s;" viewBox="-10 -4 20 22">
+        <use href="#lotv-single-bell" />
+      </svg>
+      <svg class="floating-lotv-bell absolute top-16 right-[14%] w-3.5 h-3.5 opacity-0" style="animation-delay: 3.8s; animation-duration: 11.5s;" viewBox="-10 -4 20 22">
+        <use href="#lotv-single-bell" />
+      </svg>
+      <svg class="floating-lotv-bell absolute top-1/3 left-[18%] w-3.5 h-3.5 opacity-0" style="animation-delay: 6.5s; animation-duration: 9.5s;" viewBox="-10 -4 20 22">
+        <use href="#lotv-single-bell" />
+      </svg>
+    </div>
+
+    <!-- Floating Audio Toggle Button -->
+    <button
+      id="btn-audio-toggle"
+      type="button"
+      aria-label="Putar atau Hentikan Musik"
+      class="fixed top-4 right-4 sm:right-[calc(50%-208px)] z-40 w-10 h-10 rounded-full bg-[#F8F1E7]/95 backdrop-blur border border-[#D4CEC1] shadow-md flex items-center justify-center text-sage-700 hover:scale-105 transition hidden"
+    >
+      <i id="audio-icon" class="fa-solid fa-compact-disc text-lg spin-disc"></i>
+    </button>
+
+    <!-- Custom Toast Notification -->
+    <div
+      id="toast-box"
+      class="fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-[360px] w-[90%] bg-[#1F2922] text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300"
+    >
+      <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+      <span id="toast-message">Berhasil disimpan!</span>
+    </div>
+
+    <!-- HERO MINI HEADER (Appears at Top After Opening) -->
+    <header id="sec-home" class="relative pt-10 pb-8 px-6 text-center overflow-hidden border-b border-[#EAE3D5]">
+      <!-- Animated Left & Right Blooming Lily of the Valley Bouquets Framing Title -->
+      <svg class="lotv-sway-left absolute left-1 bottom-0 w-20 h-24 opacity-90 pointer-events-none select-none" viewBox="0 0 95 100" aria-hidden="true">
+        <use href="#lotv-sprig-art" />
+      </svg>
+      <svg class="lotv-sway-right absolute right-1 bottom-0 w-20 h-24 opacity-90 pointer-events-none select-none" viewBox="0 0 95 100" aria-hidden="true">
+        <use href="#lotv-sprig-art" />
+      </svg>
+
+      <!-- Subtle Top Sheer Arch Ornament -->
+      <div class="w-24 h-1 bg-gradient-to-r from-transparent via-sage-500/40 to-transparent mx-auto mb-5 rounded-full"></div>
+      <p class="font-geometric text-[11px] tracking-[0.25em] uppercase text-sage-600 relative z-10">Walimatul 'Ursy</p>
+      <h2 class="font-script text-[44px] text-[#111111] mt-1 leading-tight relative z-10">Hendrik &amp; Nor</h2>
+      <p class="font-geometric text-sm text-[#4A4A4A] mt-1 relative z-10">Minggu, 28 Maret 2027 • Kediri</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN A: AYAT SUCI AL-QUR'AN & HADITS NABI PERNIKAHAN    -->
+    <!-- ========================================================= -->
+    <section id="sec-dalil" class="px-5 pt-10 pb-8">
+      <div class="reveal section-card bg-[#F8F1E7]/90 backdrop-blur-sm border border-[#E6DFD1] rounded-3xl p-6 shadow-[0_8px_30px_rgba(85,113,91,0.06)] text-center relative overflow-hidden">
+        <!-- Animated Blooming Lily of the Valley Botanical Centerpiece -->
+        <div class="flex items-center justify-center gap-1 mb-2" aria-hidden="true">
+          <svg class="lotv-sway-left w-14 h-16 -mr-2" viewBox="0 0 95 100">
+            <use href="#lotv-sprig-art" />
+          </svg>
+          <svg class="lotv-sway-right w-14 h-16 -ml-2" viewBox="0 0 95 100">
+            <use href="#lotv-sprig-art" />
+          </svg>
+        </div>
+
+        <!-- Ayat Al-Qur'an Mengenai Pernikahan (QS. Ar-Rum: 21) -->
+        <div class="mb-6 pb-6 border-b border-[#ECE6DA]">
+          <p class="font-arabic text-xl text-sage-700 mb-3">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-sage-600 mb-3">
+            Firman Allah SWT
+          </p>
+          <p class="font-arabic arabic-verse text-[19.5px] sm:text-[20.5px] text-[#1A1F1C] px-1">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+          </p>
+          <p class="text-[12.5px] sm:text-[13px] text-[#4A504B] italic leading-relaxed mt-3">
+            Di antara tanda-tanda kebesaran Allah ialah Dia menciptakan pasangan hidup dari jenismu sendiri agar hati kalian memperoleh ketenteraman (sakinah), serta Dia menumbuhkan rasa kasih sayang (mawaddah) dan kelembutan (rahmah) di antara kalian sebagai pelajaran bagi kaum yang berpikir.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-semibold tracking-[0.12em] uppercase text-sage-700 bg-sage-50 px-3.5 py-1 rounded-full border border-sage-200">
+            QS. Ar-Rum : 21
+          </span>
+        </div>
+
+        <!-- Hadits Nabi Mengenai Pernikahan -->
+        <div class="mb-6 pb-6 border-b border-[#ECE6DA]">
+          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-sage-600 mb-3">
+            Hadits Rasulullah ﷺ
+          </p>
+          <p class="font-arabic arabic-verse text-[19.5px] sm:text-[20.5px] text-[#1A1F1C] px-1">
+            إِذَا تَزَوَّجَ الْعَبْدُ فَقَدِ اسْتَكْمَلَ نِصْفَ الدِّينِ، فَلْيَتَّقِ اللَّهَ فِي النِّصْفِ الْبَاقِي
+          </p>
+          <p class="text-[12.5px] sm:text-[13px] text-[#4A504B] italic leading-relaxed mt-3">
+            "Apabila seorang hamba menikah, maka sungguh ia telah menyempurnakan separuh agamanya. Maka hendaklah ia bertakwa kepada Allah pada separuh yang tersisa."
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-semibold tracking-[0.12em] uppercase text-sage-700 bg-sage-50 px-3.5 py-1 rounded-full border border-sage-200">
+            HR. Al-Baihaqi
+          </span>
+        </div>
+
+        <!-- Doa Keberkahan Pengantin Sunnah -->
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-sage-600 mb-2">
+            Doa Keberkahan Pernikahan
+          </p>
+          <p class="font-arabic arabic-verse text-[19px] text-[#1A1F1C]">
+            بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+          <p class="text-[12px] text-[#555B56] italic leading-relaxed mt-2">
+            "Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta mengumpulkan kalian berdua dalam kebaikan." (HR. Abu Dawud &amp; Tirmidzi)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN B: PROFIL KEDUA MEMPELAI                           -->
+    <!-- ========================================================= -->
+    <section id="sec-mempelai" class="px-5 py-6">
+      <div class="reveal section-card bg-[#F8F1E7]/95 border border-[#E6DFD1] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(85,113,91,0.06)] text-center relative overflow-hidden">
+        <!-- Delicate Corner Blooming Lily of the Valley Accents -->
+        <svg class="lotv-sway-left absolute -top-1 -left-2 w-14 h-16 opacity-65 pointer-events-none" viewBox="0 0 95 100" aria-hidden="true">
+          <use href="#lotv-sprig-art" />
+        </svg>
+        <svg class="lotv-sway-right absolute -top-1 -right-2 w-14 h-16 opacity-65 pointer-events-none" viewBox="0 0 95 100" aria-hidden="true">
+          <use href="#lotv-sprig-art" />
+        </svg>
+
+        <p class="font-arabic text-xl text-sage-700 mb-2 relative z-10">السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+        <p class="text-[11.5px] font-semibold text-[#222222] mb-2 relative z-10">
+          Assalamu’alaikum Warahmatullahi Wabarakatuh
+        </p>
+        <p class="text-[12.5px] text-[#4A504B] leading-relaxed mb-7 relative z-10">
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:
+        </p>
+
+        <!-- MEMPELAI PRIA -->
+        <div class="flex flex-col items-center">
+          <!-- Matching Groom Watercolor Portrait Avatar -->
+          <div class="relative w-32 h-32 mb-4">
+            <div class="w-full h-full rounded-full bg-gradient-to-b from-[#FBF9F4] to-[#EDE7DA] border-2 border-sage-200 shadow-inner overflow-hidden flex items-center justify-center">
+              <svg viewBox="115 24 94 165" class="w-28 h-28 mt-3">
+                <path d="M150,124 L174,124 L176,144 L148,144 Z" fill="#F3C9BC" />
+                <ellipse cx="132" cy="96" rx="5.5" ry="8" fill="#FBE5DC" stroke="#6A5B56" stroke-width="0.9" />
+                <ellipse cx="192" cy="96" rx="5.5" ry="8" fill="#FBE5DC" stroke="#6A5B56" stroke-width="0.9" />
+                <path d="M135,68 Q134,128 162,130 Q190,128 189,68 Z" fill="#F9DED3" stroke="#7D6B65" stroke-width="0.8" />
+                <circle cx="144" cy="103" r="9.5" fill="#E99695" opacity="0.4" />
+                <circle cx="180" cy="103" r="9.5" fill="#E99695" opacity="0.4" />
+                <path d="M142,81 Q148,77 155,80" stroke="#2B2625" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                <path d="M169,80 Q176,77 182,81" stroke="#2B2625" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                <path d="M143,91 Q149,85 155,91" stroke="#231F20" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                <path d="M169,91 Q175,85 181,91" stroke="#231F20" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                <path d="M161,96 Q159,100 162,101" stroke="#6E5850" stroke-width="1.1" stroke-linecap="round" fill="none" />
+                <path d="M156,108 Q162,113 168,108" stroke="#5A4640" stroke-width="1.2" stroke-linecap="round" fill="none" />
+                <path d="M156,127 L156,130 M159,127.5 L159,131 M162,127.5 L162,131 M165,127.5 L165,131 M168,127 L168,130" stroke="#2C2726" stroke-width="1" stroke-linecap="round" />
+                <path d="M134,74 L134,50 Q135,34 162,34 Q189,34 190,50 L190,74 Q162,65 134,74 Z" fill="#1C1C1C" />
+                <path d="M122,152 Q140,141 148,139 L176,139 Q184,141 202,152 L202,195 L122,195 Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1.2" />
+                <path d="M147,136 Q162,149 177,136 L179,144 Q162,157 145,144 Z" fill="#FFFFFF" stroke="#9B9B9B" stroke-width="1.1" />
+                <circle cx="162" cy="157" r="1.5" fill="#8E8E8E" />
+                <circle cx="162" cy="170" r="1.5" fill="#8E8E8E" />
+              </svg>
+            </div>
+            <!-- Sage Wreath Badge -->
+            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-sage-600 text-white text-[10px] font-medium px-3 py-0.5 rounded-full tracking-wider uppercase shadow">
+              Mempelai Pria
+            </span>
+          </div>
+
+          <h3 class="font-serifnum font-bold text-[26px] sm:text-[28px] text-[#111111] leading-snug mt-2">
+            Moh. Hendrik Yulianto
+          </h3>
+          <p class="text-[12.5px] text-[#555B56] mt-1.5 leading-relaxed">
+            Putra Kedua Bapak Basuki dan Ibu Siti Fatoyah
+          </p>
+          <p class="inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-sage-700 mt-1.5 bg-sage-50/80 border border-sage-200/80 px-3.5 py-1 rounded-full">
+            <i class="fa-solid fa-location-dot text-[10px] text-sage-600"></i>
+            <span>Gambyok, Grogol, Kediri</span>
+          </p>
+        </div>
+
+        <!-- Ornamental Ampersand Divider -->
+        <div class="my-7 flex items-center justify-center gap-4">
+          <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-[#D2C9B8]"></span>
+          <span class="font-script text-4xl text-sage-600">&amp;</span>
+          <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-[#D2C9B8]"></span>
+        </div>
+
+        <!-- MEMPELAI WANITA -->
+        <div class="flex flex-col items-center">
+          <!-- Matching Bride Watercolor Portrait Avatar -->
+          <div class="relative w-32 h-32 mb-4">
+            <div class="w-full h-full rounded-full bg-gradient-to-b from-[#FBF9F4] to-[#EDE7DA] border-2 border-sage-200 shadow-inner overflow-hidden flex items-center justify-center">
+              <svg viewBox="228 68 96 135" class="w-28 h-28 mt-2">
+                <path d="M276,74 Q244,78 234,155 L318,155 Q308,78 276,74 Z" fill="#F4F4F4" stroke="#DCDCDC" stroke-width="0.9" />
+                <path d="M244,122 Q242,175 276,184 Q310,175 308,122 Q298,82 276,82 Q254,82 244,122 Z" fill="#FFFFFF" stroke="#DFDFDF" stroke-width="1.1" />
+                <circle cx="276" cy="112" r="29" fill="#FAFAFA" stroke="#DDDDDD" stroke-width="1" />
+                <path d="M254,104 Q253,138 276,140 Q299,138 298,104 Q288,95 276,95 Q264,95 254,104 Z" fill="#F9DED3" stroke="#CFA89B" stroke-width="0.8" />
+                <circle cx="261" cy="121" r="8.5" fill="#E99695" opacity="0.42" />
+                <circle cx="291" cy="121" r="8.5" fill="#E99695" opacity="0.42" />
+                <path d="M260,104 Q265,101 270,103" stroke="#4A3B36" stroke-width="1.2" stroke-linecap="round" fill="none" />
+                <path d="M282,103 Q287,101 292,104" stroke="#4A3B36" stroke-width="1.2" stroke-linecap="round" fill="none" />
+                <path d="M260,112 Q265,106.5 270,112" stroke="#231F20" stroke-width="1.65" stroke-linecap="round" fill="none" />
+                <path d="M282,112 Q287,106.5 292,112" stroke="#231F20" stroke-width="1.65" stroke-linecap="round" fill="none" />
+                <path d="M272,124 Q276,127.5 280,124" stroke="#6B5149" stroke-width="1.15" stroke-linecap="round" fill="none" />
+                <path d="M254,84 Q276,74 298,84" stroke="#D8D8D8" stroke-width="2" stroke-dasharray="1.5 3.5" stroke-linecap="round" fill="none" />
+              </svg>
+            </div>
+            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-sage-600 text-white text-[10px] font-medium px-3 py-0.5 rounded-full tracking-wider uppercase shadow">
+              Mempelai Wanita
+            </span>
+          </div>
+
+          <h3 class="font-serifnum font-bold text-[26px] sm:text-[28px] text-[#111111] leading-snug mt-2">
+            Nor Halijah
+          </h3>
+          <p class="text-[12.5px] text-[#555B56] mt-1.5 leading-relaxed">
+            Putri Kedua Alm. Bapak M. Toha dan Ibu Wahyuni Wakini
+          </p>
+          <p class="inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-sage-700 mt-1.5 bg-sage-50/80 border border-sage-200/80 px-3.5 py-1 rounded-full">
+            <i class="fa-solid fa-location-dot text-[10px] text-sage-600"></i>
+            <span>Sonorejo, Grogol, Kediri</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN C: RANGKAIAN ACARA & LOKASI GOOGLE MAPS            -->
+    <!-- ========================================================= -->
+    <section id="sec-acara" class="px-5 py-6">
+      <div class="reveal section-card bg-[#F8F1E7]/95 border border-[#E6DFD1] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(85,113,91,0.06)] text-center relative overflow-hidden">
+        <!-- Blooming Lily of the Valley Ornament Above Event Heading -->
+        <div class="flex justify-center mb-1" aria-hidden="true">
+          <svg class="lotv-sway-left w-12 h-14" viewBox="0 0 95 100">
+            <use href="#lotv-sprig-art" />
+          </svg>
+        </div>
+
+        <p class="font-geometric text-[11px] tracking-[0.24em] uppercase text-sage-600">InsyaAllah Diselenggarakan Pada</p>
+        <h3 class="font-script text-[38px] text-[#111111] mt-1">Rangkaian Acara</h3>
+
+        <!-- Main Event Card: Akad Nikah & Resepsi -->
+        <div class="mt-5 bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6] border border-[#E2DACB] rounded-2xl p-5 shadow-sm">
+          <div class="w-12 h-12 rounded-full bg-[#F8F1E7] border border-sage-200 flex items-center justify-center mx-auto text-sage-600 shadow-sm mb-3">
+            <i class="fa-solid fa-mosque text-lg"></i>
+          </div>
+
+          <h4 class="font-serifnum font-bold text-2xl text-[#111111] tracking-wide">
+            Akad Nikah &amp; Resepsi
+          </h4>
+
+          <div class="my-4 py-3 border-y border-[#E2DACB]/80 space-y-2">
+            <div class="flex items-center justify-center gap-2 text-[#181818] font-medium text-sm">
+              <i class="fa-regular fa-calendar-check text-sage-600"></i>
+              <span>Minggu, 28 Maret 2027</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-[#333333] text-sm">
+              <i class="fa-regular fa-clock text-sage-600"></i>
+              <span>Pukul 08:00 – 10:00 WIB</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Bertempat Di</p>
+            <p class="font-semibold text-[15px] text-[#111111]">Masjid Al-Khalid Semampir</p>
+            <p class="text-xs text-[#555B56]">Kel. Semampir, Kec. Kota, Kota Kediri, Jawa Timur</p>
+          </div>
+        </div>
+
+        <!-- Secondary Live Countdown Inside Event Section -->
+        <div class="mt-5 grid grid-cols-4 gap-2">
+          <div class="bg-[#F6F3EC] border border-[#E5DECFE6] rounded-2xl py-2.5">
+            <span id="sec-cd-days" class="block font-serifnum countdown-digits font-bold text-2xl text-[#111111]">113</span>
+            <span class="text-[10px] uppercase tracking-wider text-sage-700">Hari</span>
+          </div>
+          <div class="bg-[#F6F3EC] border border-[#E5DECFE6] rounded-2xl py-2.5">
+            <span id="sec-cd-hours" class="block font-serifnum countdown-digits font-bold text-2xl text-[#111111]">03</span>
+            <span class="text-[10px] uppercase tracking-wider text-sage-700">Jam</span>
+          </div>
+          <div class="bg-[#F6F3EC] border border-[#E5DECFE6] rounded-2xl py-2.5">
+            <span id="sec-cd-minutes" class="block font-serifnum countdown-digits font-bold text-2xl text-[#111111]">31</span>
+            <span class="text-[10px] uppercase tracking-wider text-sage-700">Menit</span>
+          </div>
+          <div class="bg-[#F6F3EC] border border-[#E5DECFE6] rounded-2xl py-2.5">
+            <span id="sec-cd-seconds" class="block font-serifnum countdown-digits font-bold text-2xl text-[#111111]">01</span>
+            <span class="text-[10px] uppercase tracking-wider text-sage-700">Detik</span>
+          </div>
+        </div>
+
+        <!-- Save to Google Calendar Button -->
+        <a
+          id="btn-google-calendar"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Hendrik+%26+Nor&dates=20270328T010000Z/20270328T030000Z&details=Acara+Akad+Nikah+dan+Resepsi+Moh.+Hendrik+Yulianto+%26+Nor+Halijah+di+Masjid+Al-Khalid+Semampir+Kota+Kediri.+Maps:+https://maps.app.goo.gl/FM37dH5DzhpSteFF9&location=Masjid+Al-Khalid+Semampir+Kota+Kediri"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition"
+        >
+          <i class="fa-regular fa-bell"></i>
+          <span>Simpan Pengingat ke Google Calendar</span>
+        </a>
+
+        <!-- Embedded Map Preview of Masjid Al-Khalid Semampir Kota Kediri -->
+        <div class="mt-6 rounded-2xl overflow-hidden border border-[#DFD8C8] shadow-sm bg-[#F4F1EA]">
+          <iframe
+            title="Peta Lokasi Masjid Al-Khalid Semampir Kota Kediri"
+            src="https://maps.google.com/maps?q=Masjid%20Al-Khalid%20Semampir%20Kota%20Kediri&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-52 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <!-- Primary Official Google Maps Button + Copy Link -->
+        <div class="mt-4 flex flex-col gap-2.5">
+          <a
+            href="https://maps.app.goo.gl/FM37dH5DzhpSteFF9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-full bg-[#111111] hover:bg-[#272727] text-white text-xs sm:text-[13px] font-semibold shadow-md transition active:scale-98"
+          >
+            <i class="fa-solid fa-location-dot text-rose-300"></i>
+            <span>Buka Google Maps</span>
+          </a>
+
+          <button
+            id="btn-copy-maps"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#F8F1E7] hover:bg-[#EEDFCB] text-[#222222] border border-[#111111]/30 text-xs font-medium transition"
+          >
+            <i class="fa-regular fa-copy"></i>
+            <span>Salin Link Google Maps</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN D: RESERVASI KEHADIRAN (RSVP) & UCAPAN / DOA TAMU  -->
+    <!-- ========================================================= -->
+    <section id="sec-rsvp" class="px-5 py-6">
+      <div class="reveal section-card bg-[#F8F1E7]/95 border border-[#E6DFD1] rounded-3xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(85,113,91,0.06)] relative overflow-hidden">
+        <div class="text-center">
+          <!-- Blooming Lily of the Valley Sprig -->
+          <div class="flex justify-center mb-1" aria-hidden="true">
+            <svg class="lotv-sway-left w-12 h-14" viewBox="0 0 95 100">
+              <use href="#lotv-sprig-art" />
+            </svg>
+          </div>
+          <p class="font-geometric text-[11px] tracking-[0.24em] uppercase text-sage-600">Konfirmasi &amp; Doa Restu</p>
+          <h3 class="font-script text-[38px] text-[#111111] mt-1">Reservasi &amp; Ucapan</h3>
+          <p class="text-[12.5px] text-[#555B56] mt-1 leading-relaxed">
+            Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengisi konfirmasi kehadiran serta menuliskan doa restu bagi kedua mempelai.
+          </p>
+        </div>
+
+        <!-- Ringkasan Statistik Kehadiran -->
+        <div class="mt-5 grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-sage-50/90 border border-sage-200 rounded-2xl py-2.5 px-2">
+            <span id="stat-hadir" class="block font-serifnum font-bold text-2xl text-sage-700 leading-none">0</span>
+            <span class="text-[10px] font-medium text-sage-700 uppercase tracking-wider mt-1 block">Hadir</span>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl py-2.5 px-2">
+            <span id="stat-ragu" class="block font-serifnum font-bold text-2xl text-amber-700 leading-none">0</span>
+            <span class="text-[10px] font-medium text-amber-700 uppercase tracking-wider mt-1 block">InsyaAllah</span>
+          </div>
+          <div class="bg-stone-100/90 border border-stone-200 rounded-2xl py-2.5 px-2">
+            <span id="stat-tidak" class="block font-serifnum font-bold text-2xl text-stone-600 leading-none">0</span>
+            <span class="text-[10px] font-medium text-stone-600 uppercase tracking-wider mt-1 block">Berhalangan</span>
+          </div>
+        </div>
+
+        <!-- Form Reservasi & Doa -->
+        <form id="rsvp-form" class="mt-6 space-y-4">
+          <div>
+            <label for="input-name" class="block text-xs font-semibold text-[#222222] mb-1.5">
+              Nama Lengkap <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="input-name"
+              type="text"
+              required
+              maxlength="60"
+              placeholder="Contoh: Bpk. Ahmad Fauzi & Keluarga"
+              class="w-full rounded-2xl bg-[#FAF8F4] border border-[#DDD5C5] focus:border-sage-600 focus:bg-[#F8F1E7] focus:outline-none px-4 py-2.5 text-xs sm:text-[13px] text-[#111111] transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-attendance" class="block text-xs font-semibold text-[#222222] mb-1.5">
+                Konfirmasi Kehadiran
+              </label>
+              <select
+                id="input-attendance"
+                class="w-full rounded-2xl bg-[#FAF8F4] border border-[#DDD5C5] focus:border-sage-600 focus:bg-[#F8F1E7] focus:outline-none px-3.5 py-2.5 text-xs sm:text-[13px] text-[#111111] transition"
+              >
+                <option value="Hadir">InsyaAllah Hadir</option>
+                <option value="InsyaAllah">Masih Ragu / InsyaAllah</option>
+                <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+              </select>
+            </div>
+
+            <div id="guest-count-wrapper">
+              <label for="input-pax" class="block text-xs font-semibold text-[#222222] mb-1.5">
+                Jumlah Tamu
+              </label>
+              <select
+                id="input-pax"
+                class="w-full rounded-2xl bg-[#FAF8F4] border border-[#DDD5C5] focus:border-sage-600 focus:bg-[#F8F1E7] focus:outline-none px-3.5 py-2.5 text-xs sm:text-[13px] text-[#111111] transition"
+              >
+                <option value="1 Orang">1 Orang</option>
+                <option value="2 Orang" selected>2 Orang</option>
+                <option value="Keluarga">Bersama Keluarga</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pilihan Cepat Doa Pengantin Islami -->
+          <div>
+            <span class="block text-[11px] font-medium text-[#555B56] mb-1.5">
+              Pilihan Cepat Doa Islami (Klik untuk mengisi otomatis):
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-template="Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fii khair. Selamat menempuh hidup baru Hendrik & Nor, semoga menjadi keluarga sakinah, mawaddah, warahmah."
+                class="quick-doa-btn text-[11px] bg-[#F5F2EA] hover:bg-sage-50 hover:border-sage-300 text-[#333333] border border-[#E0D8C8] rounded-full px-3 py-1 transition"
+              >
+                ✨ Doa Sunnah Pengantin
+              </button>
+              <button
+                type="button"
+                data-template="Alhamdulillah, selamat berbahagia Mas Hendrik & Mbak Nor. Semoga Allah SWT senantiasa melimpahkan keberkahan dan keturunan yang shalih & shalihah. Aamiin."
+                class="quick-doa-btn text-[11px] bg-[#F5F2EA] hover:bg-sage-50 hover:border-sage-300 text-[#333333] border border-[#E0D8C8] rounded-full px-3 py-1 transition"
+              >
+                🤲 Doa Sakinah Mawaddah
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="input-message" class="block text-xs font-semibold text-[#222222] mb-1.5">
+              Ucapan &amp; Doa Restu <span class="text-rose-500">*</span>
+            </label>
+            <textarea
+              id="input-message"
+              rows="3"
+              required
+              maxlength="400"
+              placeholder="Tuliskan ucapan selamat dan doa terbaik Anda untuk Hendrik & Nor..."
+              class="w-full rounded-2xl bg-[#FAF8F4] border border-[#DDD5C5] focus:border-sage-600 focus:bg-[#F8F1E7] focus:outline-none px-4 py-2.5 text-xs sm:text-[13px] text-[#111111] transition resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            id="btn-submit-rsvp"
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-[#111111] hover:bg-[#262626] active:scale-98 text-white text-xs sm:text-[13px] font-semibold shadow-md transition cursor-pointer"
+          >
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>Kirim Konfirmasi &amp; Doa</span>
+          </button>
+        </form>
+
+        <!-- Daftar Ucapan & Doa Tamu Undangan -->
+        <div class="mt-7 pt-6 border-t border-[#EAE3D5]">
+          <div class="flex items-center justify-between mb-3.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#222222]">
+              Doa Restu Tamu Undangan
+            </h4>
+            <span class="text-[11px] font-semibold bg-sage-50 text-sage-700 border border-sage-200 px-2.5 py-0.5 rounded-full">
+              <span id="total-wishes-count">0</span> Ucapan
+            </span>
+          </div>
+
+          <div
+            id="wishes-container"
+            class="guestbook-scroll max-h-80 overflow-y-auto space-y-3 pr-1"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BAGIAN E: PENUTUP                                         -->
+    <!-- ========================================================= -->
+    <footer class="px-6 pt-8 pb-10 text-center">
+      <div class="reveal bg-gradient-to-b from-white/90 to-[#F3EFE6]/90 border border-[#E6DFD1] rounded-3xl p-6 shadow-sm">
+        <p class="text-[12.5px] text-[#4A504B] leading-relaxed">
+          Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai. Atas kehadiran dan doa restunya kami ucapkan terima kasih.
+        </p>
+
+        <p class="font-arabic text-xl text-sage-700 mt-4">وَالسَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+        <p class="text-[11.5px] font-semibold text-[#222222] mt-1">
+          Wassalamu’alaikum Warahmatullahi Wabarakatuh
+        </p>
+
+        <p class="text-[11px] uppercase tracking-[0.2em] text-sage-600 mt-6">Kami Yang Berbahagia,</p>
+        <h3 class="font-script text-[40px] text-[#111111] mt-0.5">Hendrik &amp; Nor</h3>
+
+        <div class="mt-4 pt-4 border-t border-[#E4DDD0] grid grid-cols-2 gap-3 text-[11px] text-[#4E544F]">
+          <div>
+            <p class="font-semibold text-[#181818]">Keluarga Mempelai Pria</p>
+            <p class="mt-0.5">Bpk. Basuki &amp; Ibu Siti Fatoyah</p>
+          </div>
+          <div>
+            <p class="font-semibold text-[#181818]">Keluarga Mempelai Wanita</p>
+            <p class="mt-0.5">Alm. Bpk. M. Toha &amp; Ibu Wahyuni</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Kecil Pengelola Buku Tamu & Spreadsheet -->
+      <div class="mt-4 flex justify-center">
+        <button
+          id="btn-toggle-owner-panel"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-[10.5px] text-stone-400 hover:text-sage-700 transition px-3 py-1 rounded-full cursor-pointer"
+        >
+          <i class="fa-solid fa-gear text-[10px]"></i>
+          <span>Kelola Spreadsheet &amp; Unduh Rekap</span>
+        </button>
+      </div>
+
+      <!-- PANEL PANDUAN KHUSUS PEMILIK (Otomatis tersembunyi, dapat dibuka lewat tombol Kelola atau ?admin=1) -->
+      <div id="owner-setup-panel" class="mt-2 bg-amber-50/90 border border-amber-200/90 rounded-2xl p-3.5 text-center shadow-sm hidden">
+        <p class="text-[11px] font-semibold text-amber-900">
+          <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Pengelola Buku Tamu &amp; Google Spreadsheet
+        </p>
+        <p id="owner-setup-desc" class="text-[10.5px] text-amber-800 mt-1 leading-relaxed">
+          Salin kode Apps Script terbaru (mendukung simpan &amp; hapus baris otomatis di Google Sheet) atau unduh rekap buku tamu.
+        </p>
+        <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+          <button
+            id="btn-open-setup-modal"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-[#111111] hover:bg-[#2a2a2a] text-white px-3.5 py-1.5 rounded-full transition cursor-pointer"
+          >
+            <i class="fa-solid fa-table"></i>
+            <span>Panduan &amp; Kode Google Spreadsheet</span>
+          </button>
+          <button
+            id="btn-export-csv"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-[#F8F1E7] hover:bg-amber-100/60 text-[#222222] border border-amber-300 px-3.5 py-1.5 rounded-full transition cursor-pointer"
+          >
+            <i class="fa-solid fa-file-csv text-sage-700"></i>
+            <span>Unduh Rekap (.CSV)</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL KONFIRMASI HAPUS UCAPAN / RESERVASI TAMU -->
+    <div
+      id="modal-confirm-delete"
+      class="fixed inset-0 z-[75] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-delete-title"
+    >
+      <div class="bg-[#FAF8F4] border border-[#E2DACB] rounded-3xl max-w-[350px] w-full p-6 text-center shadow-2xl">
+        <div class="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto mb-3.5">
+          <i class="fa-regular fa-trash-can text-lg"></i>
+        </div>
+        <h4 id="modal-delete-title" class="font-sansclean font-bold text-sm sm:text-[15px] text-[#111111]">
+          Hapus Reservasi &amp; Ucapan?
+        </h4>
+        <p class="text-xs text-[#4A504B] leading-relaxed mt-2">
+          Data konfirmasi kehadiran dan doa restu dari <span id="delete-guest-name" class="font-semibold text-[#111111]">Tamu</span> akan dihapus dari daftar buku tamu.
+        </p>
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <button
+            id="btn-cancel-delete"
+            type="button"
+            class="py-2.5 px-4 rounded-full bg-[#F8F1E7] hover:bg-stone-100 text-[#222222] border border-[#D8D0C0] text-xs font-semibold transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            id="btn-confirm-delete"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+          >
+            <i class="fa-regular fa-trash-can text-[11px]"></i>
+            <span>Ya, Hapus</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PANDUAN INTEGRASI GOOGLE SPREADSHEET UNTUK GITHUB PAGES -->
+    <div
+      id="modal-github-setup"
+      class="fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-setup-title"
+    >
+      <div class="bg-[#FAF8F4] border border-[#DFD8C8] rounded-3xl max-w-[420px] w-full max-h-[86dvh] flex flex-col shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 bg-[#F8F1E7] border-b border-[#EAE3D5] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-database"></i>
+            </span>
+            <h4 id="modal-setup-title" class="font-sansclean font-bold text-xs sm:text-sm text-[#111111]">
+              Hubungkan Buku Tamu ke Spreadsheet
+            </h4>
+          </div>
+          <button
+            id="btn-close-setup-modal"
+            type="button"
+            class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-xs cursor-pointer"
+            aria-label="Tutup panduan"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-5 overflow-y-auto space-y-4 text-left text-xs text-[#333333] leading-relaxed guestbook-scroll">
+          <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3 text-[11.5px] text-sage-700">
+            Kode terbaru di bawah sudah mendukung <strong>simpan &amp; hapus reservasi/ucapan otomatis</strong> langsung di Google Spreadsheet Anda.
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] text-amber-900">
+            <strong>💡 Sudah pernah pasang URL sebelumnya?</strong><br />
+            Cukup salin kode terbaru di bawah &rarr; tempel menggantikan kode lama di Apps Script &rarr; klik <strong>Simpan (💾)</strong> &rarr; klik <strong>Terapkan &rarr; Kelola deployment &rarr; ikon Pensil (Edit) &rarr; Versi: Versi baru &rarr; Terapkan</strong> (URL Anda tetap sama!).
+          </div>
+
+          <ol class="space-y-3 list-decimal list-inside font-medium text-[#1F2421]">
+            <li>
+              Buka <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="text-sage-700 underline font-semibold">Google Sheets</a> Anda, lalu klik menu <strong>Ekstensi &rarr; Apps Script</strong>.
+            </li>
+            <li>
+              Hapus semua kode lama di editor Apps Script, klik tombol di bawah untuk menyalin kode terbaru (dilengkapi fitur <strong>Hapus</strong>), tempelkan, lalu klik <strong>Simpan (💾)</strong>:
+              <button
+                id="btn-copy-gas-code"
+                type="button"
+                class="mt-2 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>Salin Kode Google Apps Script (Versi +Hapus)</span>
+              </button>
+            </li>
+            <li>
+              Klik <strong>Terapkan (Deploy) &rarr; Deployment baru</strong> (atau <strong>Kelola deployment &rarr; Versi baru</strong> jika memperbarui):
+              <ul class="mt-1.5 ml-4 list-disc space-y-1 font-normal text-[11.5px] text-[#4A504B]">
+                <li>Pilih jenis: <strong>Aplikasi Web (Web App)</strong></li>
+                <li>Jalankan sebagai: <strong>Saya (Me)</strong></li>
+                <li>Siapa yang memiliki akses: <strong>Siapa saja (Anyone)</strong></li>
+              </ul>
+            </li>
+            <li>
+              Pastikan <strong>URL Aplikasi Web</strong> (berakhiran <code>/exec</code>) sudah terpasang pada baris ke-15 di bagian atas <code>index.html</code>:
+              <div class="mt-1.5 bg-[#1E2420] text-emerald-300 font-mono text-[10.5px] p-2.5 rounded-xl overflow-x-auto">
+                window.GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/.../exec";
+              </div>
+            </li>
+          </ol>
+
+          <!-- Uji Coba Koneksi Langsung -->
+          <div class="pt-3 border-t border-[#E4DDD0]">
+            <label for="input-test-script-url" class="block text-[11.5px] font-bold text-[#111111] mb-1.5">
+              Uji Coba URL Web App Anda Sebelum Upload:
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="input-test-script-url"
+                type="url"
+                placeholder="https://script.google.com/macros/s/.../exec"
+                class="flex-1 rounded-xl bg-[#F8F1E7] border border-[#D8D0C0] px-3 py-2 text-[11.5px] focus:border-sage-600 focus:outline-none"
+              />
+              <button
+                id="btn-test-script-url"
+                type="button"
+                class="shrink-0 bg-[#111111] hover:bg-[#2a2a2a] text-white text-[11px] font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer"
+              >
+                Tes URL
+              </button>
+            </div>
+            <p id="test-url-feedback" class="text-[11px] mt-1.5 hidden"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING BOTTOM NAVIGATION BAR -->
+    <nav
+      id="bottom-navbar"
+      aria-label="Navigasi Undangan"
+      class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[410px] bg-[#F8F1E7]/95 backdrop-blur-md border border-[#DDD6C7] rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.12)] px-2.5 py-1.5 hidden"
+    >
+      <ul class="grid grid-cols-5 items-center text-center gap-1">
+        <li>
+          <button type="button" id="nav-reopen-cover" class="nav-link-item w-full py-1.5 flex flex-col items-center text-[#555555] hover:text-[#111111] transition">
+            <i class="fa-regular fa-envelope-open text-sm"></i>
+            <span class="text-[9.5px] font-medium mt-0.5">Sampul</span>
+          </button>
+        </li>
+        <li>
+          <a href="#sec-dalil" data-nav-target="sec-dalil" data-nav-label="Ayat Suci & Hadits" class="nav-link-item nav-section-trigger py-1.5 flex flex-col items-center text-[#555555] hover:text-sage-700">
+            <i class="fa-solid fa-book-quran text-sm"></i>
+            <span class="text-[9.5px] font-medium mt-0.5">Ayat</span>
+          </a>
+        </li>
+        <li>
+          <a href="#sec-mempelai" data-nav-target="sec-mempelai" data-nav-label="Kedua Mempelai" class="nav-link-item nav-section-trigger py-1.5 flex flex-col items-center text-[#555555] hover:text-sage-700">
+            <i class="fa-regular fa-heart text-sm"></i>
+            <span class="text-[9.5px] font-medium mt-0.5">Mempelai</span>
+          </a>
+        </li>
+        <li>
+          <a href="#sec-acara" data-nav-target="sec-acara" data-nav-label="Rangkaian Acara" class="nav-link-item nav-section-trigger py-1.5 flex flex-col items-center text-[#555555] hover:text-sage-700">
+            <i class="fa-solid fa-mosque text-sm"></i>
+            <span class="text-[9.5px] font-medium mt-0.5">Acara</span>
+          </a>
+        </li>
+        <li>
+          <a href="#sec-rsvp" data-nav-target="sec-rsvp" data-nav-label="Reservasi & Doa Restu" class="nav-link-item nav-section-trigger py-1.5 flex flex-col items-center text-[#555555] hover:text-sage-700">
+            <i class="fa-regular fa-comment-dots text-sm"></i>
+            <span class="text-[9.5px] font-medium mt-0.5">Ucapan</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 3. INTERACTIVE LOGIC, WEB AUDIO SYNTH & FIREBASE RSVP     -->
+  <!-- ========================================================= -->
+  <script>
+    // Decorative falling blossoms in soft cream, blush, and maroon tones.
+    (() => {
+      const layer = document.getElementById('flower-fall-layer');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const symbols = ['✿', '❀', '✾', '✽'];
+      const colors = ['#8B3548', '#B86B78', '#D8B69A', '#F5E8D7'];
+      for (let i = 0; i < 22; i++) {
+        const flower = document.createElement('span');
+        flower.className = 'falling-flower';
+        flower.textContent = symbols[i % symbols.length];
+        flower.style.setProperty('--left', `${(i * 47 + 9) % 100}%`);
+        flower.style.setProperty('--flower-color', colors[i % colors.length]);
+        flower.style.setProperty('--flower-size', `${12 + (i % 4) * 4}px`);
+        flower.style.setProperty('--duration', `${13 + (i % 7) * 2}s`);
+        flower.style.setProperty('--delay', `${-(i * 1.7)}s`);
+        flower.style.setProperty('--drift', `${(i % 2 ? 1 : -1) * (24 + (i % 5) * 12)}px`);
+        flower.style.setProperty('--rotation', `${180 + (i % 4) * 90}deg`);
+        flower.style.setProperty('--flower-opacity', `${0.38 + (i % 4) * 0.1}`);
+        layer.appendChild(flower);
+      }
+    })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ----------------------------------------------------------
+       A. TOAST NOTIFICATION & SAFE CLIPBOARD HELPERS
+    ---------------------------------------------------------- */
+    const toastBox = document.getElementById('toast-box');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimeout = null;
+
+    function showToast(message) {
+      if (!toastBox || !toastMessage) return;
+      toastMessage.textContent = message;
+      toastBox.classList.remove('opacity-0', 'pointer-events-none');
+      toastBox.classList.add('opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.remove('opacity-100');
+        toastBox.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function copyTextSafe(textToCopy, successMessage = 'Berhasil disalin!') {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = textToCopy;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.top = '-9999px';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          showToast(successMessage);
+        } else {
+          showToast('Silakan salin tautan secara manual.');
+        }
+      } catch (err) {
+        showToast('Gagal menyalin tautan.');
+      }
+    }
+
+    /* ----------------------------------------------------------
+       B. REAL-TIME COUNTDOWN (MINGGU, 28 MARET 2027 PUKUL 08:00 WIB)
+    ---------------------------------------------------------- */
+    const weddingTargetTime = new Date('2027-03-28T08:00:00+07:00').getTime();
+    const cdDays = document.getElementById('cd-days');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMinutes = document.getElementById('cd-minutes');
+    const cdSeconds = document.getElementById('cd-seconds');
+
+    const secCdDays = document.getElementById('sec-cd-days');
+    const secCdHours = document.getElementById('sec-cd-hours');
+    const secCdMinutes = document.getElementById('sec-cd-minutes');
+    const secCdSeconds = document.getElementById('sec-cd-seconds');
+
+    function padTwo(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function updateWeddingCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, weddingTargetTime - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      const dStr = String(days).padStart(2, '0');
+      const hStr = padTwo(hours);
+      const mStr = padTwo(minutes);
+      const sStr = padTwo(seconds);
+
+      if (cdDays) cdDays.textContent = dStr;
+      if (cdHours) cdHours.textContent = hStr;
+      if (cdMinutes) cdMinutes.textContent = mStr;
+      if (cdSeconds) cdSeconds.textContent = sStr;
+
+      if (secCdDays) secCdDays.textContent = dStr;
+      if (secCdHours) secCdHours.textContent = hStr;
+      if (secCdMinutes) secCdMinutes.textContent = mStr;
+      if (secCdSeconds) secCdSeconds.textContent = sStr;
+    }
+
+    updateWeddingCountdown();
+    setInterval(updateWeddingCountdown, 1000);
+
+    /* ----------------------------------------------------------
+       C. INSTRUMEN MUSIK ISLAMI: SHALAWAT BADAR (QANUN/OUD & PAD)
+    ---------------------------------------------------------- */
+    let audioCtx = null;
+    let masterBus = null;
+    let isPlayingMusic = false;
+    let melodyTimeout = null;
+    const btnAudioToggle = document.getElementById('btn-audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+
+    // Aransemen Instrumental "Shalawat Badar" bernuansa syahdu & khidmat (D Minor / Hijaz)
+    const BEAT_MS = 460;
+    const shalawatBadarScore = [
+      // Bagian 1: Shalaatullaah Salaamullaah 'Alaa Thaaha Rasuulillaah
+      { f: 293.66, b: 1.0, bass: 146.83 }, // Sha
+      { f: 349.23, b: 1.0 },               // laa
+      { f: 392.00, b: 1.0 },               // tul
+      { f: 440.00, b: 2.5, bass: 220.00 }, // laah
+      { f: 440.00, b: 1.0 },               // Sa
+      { f: 466.16, b: 1.0, bass: 196.00 }, // laa
+      { f: 440.00, b: 1.0 },               // mul
+      { f: 392.00, b: 2.5 },               // laah
+      { f: 349.23, b: 1.0, bass: 174.61 }, // 'A
+      { f: 392.00, b: 1.0 },               // laa
+      { f: 440.00, b: 1.0 },               // Thaa
+      { f: 349.23, b: 2.5 },               // haa
+      { f: 392.00, b: 1.0, bass: 196.00 }, // Ra
+      { f: 349.23, b: 1.0 },               // suu
+      { f: 329.63, b: 1.2, bass: 110.00 }, // lil
+      { f: 293.66, b: 3.2, bass: 146.83 }, // laah
+
+      // Bagian 2: Shalaatullaah Salaamullaah 'Alaa Yaasiin Habiibillaah
+      { f: 293.66, b: 1.0, bass: 146.83 }, // Sha
+      { f: 349.23, b: 1.0 },               // laa
+      { f: 392.00, b: 1.0 },               // tul
+      { f: 440.00, b: 2.5, bass: 220.00 }, // laah
+      { f: 440.00, b: 1.0 },               // Sa
+      { f: 523.25, b: 1.0, bass: 174.61 }, // laa
+      { f: 466.16, b: 1.0 },               // mul
+      { f: 440.00, b: 2.5 },               // laah
+      { f: 392.00, b: 1.0, bass: 196.00 }, // 'A
+      { f: 466.16, b: 1.0 },               // laa
+      { f: 440.00, b: 1.0 },               // Yaa
+      { f: 392.00, b: 2.5 },               // siin
+      { f: 349.23, b: 1.0, bass: 110.00 }, // Ha
+      { f: 329.63, b: 1.0 },               // bii
+      { f: 277.18, b: 1.2 },               // bil (nuansa Hijaz C#4)
+      { f: 293.66, b: 3.4, bass: 146.83 }, // laah
+
+      // Bagian 3: Tawassalnaa Bibismillaah Wa bil Haadii Rasuulillaah
+      { f: 440.00, b: 1.0, bass: 146.83 }, // Ta
+      { f: 523.25, b: 1.0 },               // was
+      { f: 587.33, b: 1.0 },               // sal
+      { f: 587.33, b: 2.5, bass: 196.00 }, // naa
+      { f: 587.33, b: 1.0 },               // Bi
+      { f: 659.25, b: 1.0, bass: 261.63 }, // bis
+      { f: 587.33, b: 1.0 },               // mil
+      { f: 523.25, b: 2.5 },               // laah
+      { f: 440.00, b: 1.0, bass: 174.61 }, // Wa
+      { f: 523.25, b: 1.0 },               // bil
+      { f: 466.16, b: 1.0 },               // Haa
+      { f: 440.00, b: 2.5 },               // dii
+      { f: 392.00, b: 1.0, bass: 196.00 }, // Ra
+      { f: 440.00, b: 1.0 },               // suu
+      { f: 392.00, b: 1.0 },               // lil
+      { f: 349.23, b: 2.8, bass: 174.61 }, // laah
+
+      // Bagian 4: Wa kulli mujaahidil lillaah Bi ahlil badri Yaa Allaah
+      { f: 293.66, b: 1.0, bass: 146.83 }, // Wa
+      { f: 349.23, b: 1.0 },               // kul
+      { f: 392.00, b: 1.0 },               // li
+      { f: 440.00, b: 1.5, bass: 220.00 }, // mu
+      { f: 466.16, b: 1.0, bass: 196.00 }, // jaa
+      { f: 440.00, b: 1.0 },               // hi
+      { f: 392.00, b: 1.0 },               // dil
+      { f: 349.23, b: 2.3, bass: 174.61 }, // lillaah
+      { f: 392.00, b: 1.0, bass: 196.00 }, // Bi
+      { f: 349.23, b: 1.0 },               // ah
+      { f: 329.63, b: 1.0, bass: 110.00 }, // lil
+      { f: 277.18, b: 1.3 },               // badri
+      { f: 293.66, b: 4.0, bass: 146.83 }  // Yaa Allaah
+    ];
+    let noteIndex = 0;
+
+    function setupAudioGraph() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+
+        // Warm Hall Echo / Reverb Bus for Oud & Qanun Resonance
+        masterBus = audioCtx.createGain();
+        masterBus.gain.value = 0.9;
+
+        const delayNode = audioCtx.createDelay();
+        delayNode.delayTime.value = 0.31;
+
+        const feedbackGain = audioCtx.createGain();
+        feedbackGain.gain.value = 0.26;
+
+        const echoFilter = audioCtx.createBiquadFilter();
+        echoFilter.type = 'lowpass';
+        echoFilter.frequency.value = 950;
+
+        masterBus.connect(audioCtx.destination);
+        masterBus.connect(delayNode);
+        delayNode.connect(echoFilter);
+        echoFilter.connect(feedbackGain);
+        feedbackGain.connect(delayNode);
+        echoFilter.connect(audioCtx.destination);
+      }
+      return true;
+    }
+
+    function playIslamicNote(noteObj) {
+      if (!audioCtx || !masterBus || !isPlayingMusic) return;
+      try {
+        const now = audioCtx.currentTime;
+        const durationSec = Math.max(0.65, (noteObj.b * BEAT_MS) / 1000 * 1.35);
+
+        // 1. Acoustic Oud / Qanun Plucked String Layer
+        const oscMain = audioCtx.createOscillator();
+        const oscHarmonic = audioCtx.createOscillator();
+        const pluckFilter = audioCtx.createBiquadFilter();
+        const noteGain = audioCtx.createGain();
+
+        oscMain.type = 'triangle';
+        oscMain.frequency.setValueAtTime(noteObj.f, now);
+
+        oscHarmonic.type = 'sine';
+        oscHarmonic.frequency.setValueAtTime(noteObj.f * 2, now);
+
+        pluckFilter.type = 'lowpass';
+        pluckFilter.frequency.setValueAtTime(1450, now);
+        pluckFilter.frequency.exponentialRampToValueAtTime(480, now + durationSec * 0.75);
+
+        const harmGain = audioCtx.createGain();
+        harmGain.gain.value = 0.22;
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.055, now + 0.024);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        oscMain.connect(pluckFilter);
+        oscHarmonic.connect(harmGain);
+        harmGain.connect(pluckFilter);
+        pluckFilter.connect(noteGain);
+        noteGain.connect(masterBus);
+
+        oscMain.start(now);
+        oscHarmonic.start(now);
+        oscMain.stop(now + durationSec + 0.05);
+        oscHarmonic.stop(now + durationSec + 0.05);
+
+        // 2. Soft Warm Bass / Ambient Pad Layer on Phrase Accents
+        if (noteObj.bass) {
+          const padOsc = audioCtx.createOscillator();
+          const padFifth = audioCtx.createOscillator();
+          const padGain = audioCtx.createGain();
+
+          padOsc.type = 'sine';
+          padOsc.frequency.setValueAtTime(noteObj.bass, now);
+
+          padFifth.type = 'sine';
+          padFifth.frequency.setValueAtTime(noteObj.bass * 1.5, now);
+
+          padGain.gain.setValueAtTime(0.0001, now);
+          padGain.gain.linearRampToValueAtTime(0.022, now + 0.25);
+          padGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          padOsc.connect(padGain);
+          padFifth.connect(padGain);
+          padGain.connect(masterBus);
+
+          padOsc.start(now);
+          padFifth.start(now);
+          padOsc.stop(now + 2.45);
+          padFifth.stop(now + 2.45);
+        }
+      } catch (e) {
+        // Ignore transient Web Audio errors
+      }
+    }
+
+    function scheduleNextShalawatNote() {
+      if (!isPlayingMusic) return;
+      const currentNote = shalawatBadarScore[noteIndex % shalawatBadarScore.length];
+      playIslamicNote(currentNote);
+      noteIndex++;
+      melodyTimeout = setTimeout(scheduleNextShalawatNote, currentNote.b * BEAT_MS);
+    }
+
+    function startAmbientMusic() {
+      try {
+        if (!setupAudioGraph()) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        isPlayingMusic = true;
+        if (audioIcon) {
+          audioIcon.classList.add('spin-disc');
+          audioIcon.classList.remove('fa-volume-xmark');
+          audioIcon.classList.add('fa-compact-disc');
+        }
+        if (melodyTimeout) clearTimeout(melodyTimeout);
+        scheduleNextShalawatNote();
+      } catch (err) {
+        // Audio blocked or unsupported
+      }
+    }
+
+    function stopAmbientMusic() {
+      isPlayingMusic = false;
+      if (melodyTimeout) {
+        clearTimeout(melodyTimeout);
+        melodyTimeout = null;
+      }
+      if (audioIcon) {
+        audioIcon.classList.remove('spin-disc', 'fa-compact-disc');
+        audioIcon.classList.add('fa-volume-xmark');
+      }
+    }
+
+    if (btnAudioToggle) {
+      btnAudioToggle.addEventListener('click', () => {
+        if (isPlayingMusic) {
+          stopAmbientMusic();
+          showToast('Musik Shalawat dijeda.');
+        } else {
+          startAmbientMusic();
+          showToast('♪ Memutar Instrumental Shalawat Badar');
+        }
+      });
+    }
+
+    /* ----------------------------------------------------------
+       D. SAMPUL OPEN / REOPEN, SCROLL REVEAL & SECTION TRANSITIONS
+    ---------------------------------------------------------- */
+    const coverOverlay = document.getElementById('cover-overlay');
+    const btnOpenInvitation = document.getElementById('btn-open-invitation');
+    const coverEnvelopeTrigger = document.getElementById('cover-envelope-trigger');
+    const navReopenCover = document.getElementById('nav-reopen-cover');
+    const bottomNavbar = document.getElementById('bottom-navbar');
+    const sectionTransitionVeil = document.getElementById('section-transition-veil');
+    const veilSectionLabel = document.getElementById('veil-section-label');
+    const navSectionTriggers = document.querySelectorAll('.nav-section-trigger');
+
+    // Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealElements.forEach((el) => observer.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('visible'));
+    }
+
+    // Active Navigation Highlight Observer
+    function setActiveNavById(sectionId) {
+      navSectionTriggers.forEach((link) => {
+        if (link.getAttribute('data-nav-target') === sectionId) {
+          link.classList.add('nav-item-active');
+        } else {
+          link.classList.remove('nav-item-active');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNavById(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -50% 0px', threshold: 0.05 }
+      );
+      ['sec-dalil', 'sec-mempelai', 'sec-acara', 'sec-rsvp'].forEach((id) => {
+        const secEl = document.getElementById(id);
+        if (secEl) navObserver.observe(secEl);
+      });
+    }
+
+    // Smooth Transition Handler When Clicking Ayat, Mempelai, Acara, or Ucapan
+    let transitionTimer = null;
+    navSectionTriggers.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('data-nav-target');
+        const labelText = link.getAttribute('data-nav-label') || '';
+        const targetSection = targetId ? document.getElementById(targetId) : null;
+        if (!targetSection) return;
+
+        setActiveNavById(targetId);
+
+        // 1. Show Soft Lily of the Valley Transition Veil
+        if (veilSectionLabel) veilSectionLabel.textContent = labelText;
+        if (sectionTransitionVeil) sectionTransitionVeil.classList.add('active');
+
+        if (transitionTimer) clearTimeout(transitionTimer);
+
+        // 2. Smoothly Position & Trigger Spotlight Entrance on Target Card
+        setTimeout(() => {
+          const yOffset = -14;
+          const targetY = targetSection.getBoundingClientRect().top + window.scrollY + yOffset;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+
+          const card = targetSection.querySelector('.section-card');
+          if (card) {
+            card.classList.remove('section-focus-anim');
+            void card.offsetWidth; // Force reflow to replay animation cleanly
+            card.classList.add('section-focus-anim');
+            setTimeout(() => card.classList.remove('section-focus-anim'), 950);
+          }
+        }, 180);
+
+        // 3. Fade Out Transition Veil Gracefully
+        transitionTimer = setTimeout(() => {
+          if (sectionTransitionVeil) sectionTransitionVeil.classList.remove('active');
+        }, 540);
+      });
+    });
+
+    function handleOpenInvitation() {
+      if (coverOverlay) coverOverlay.classList.add('opened');
+      document.body.classList.remove('locked');
+      if (bottomNavbar) bottomNavbar.classList.remove('hidden');
+      if (btnAudioToggle) btnAudioToggle.classList.remove('hidden');
+      revealElements.forEach((el) => el.classList.add('visible'));
+      startAmbientMusic();
+      showToast('♪ Memutar Instrumental Shalawat Badar');
+    }
+
+    if (btnOpenInvitation) {
+      btnOpenInvitation.addEventListener('click', handleOpenInvitation);
+    }
+
+    if (coverEnvelopeTrigger) {
+      coverEnvelopeTrigger.addEventListener('click', handleOpenInvitation);
+    }
+
+    if (navReopenCover) {
+      navReopenCover.addEventListener('click', () => {
+        if (coverOverlay) coverOverlay.classList.remove('opened');
+        document.body.classList.add('locked');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* ----------------------------------------------------------
+       E. GOOGLE MAPS COPY HELPER
+    ---------------------------------------------------------- */
+    const officialMapsUrl = 'https://maps.app.goo.gl/FM37dH5DzhpSteFF9';
+    const btnCopyMaps = document.getElementById('btn-copy-maps');
+    if (btnCopyMaps) {
+      btnCopyMaps.addEventListener('click', () => {
+        copyTextSafe(officialMapsUrl, 'Link lokasi Masjid Al-Khalid berhasil disalin!');
+      });
+    }
+
+    /* ----------------------------------------------------------
+       F. RSVP FORM UX HELPERS
+    ---------------------------------------------------------- */
+    const inputName = document.getElementById('input-name');
+    const inputAttendance = document.getElementById('input-attendance');
+    const guestCountWrapper = document.getElementById('guest-count-wrapper');
+    const inputMessage = document.getElementById('input-message');
+
+    if (inputAttendance && guestCountWrapper) {
+      inputAttendance.addEventListener('change', () => {
+        if (inputAttendance.value === 'Berhalangan') {
+          guestCountWrapper.classList.add('hidden');
+        } else {
+          guestCountWrapper.classList.remove('hidden');
+        }
+      });
+    }
+
+    document.querySelectorAll('.quick-doa-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!inputMessage) return;
+        inputMessage.value = btn.getAttribute('data-template') || '';
+        inputMessage.focus();
+      });
+    });
+
+    /* ----------------------------------------------------------
+       G. DATABASE BUKU TAMU, RESERVASI & FITUR HAPUS (GITHUB PAGES)
+          Prioritas 1: Google Spreadsheet Web App (window.GOOGLE_SCRIPT_URL)
+          Prioritas 2: Cloud Preview Environment (jika belum diisi)
+          Prioritas 3: In-Memory Session Fallback
+    ---------------------------------------------------------- */
+    const wishesContainer = document.getElementById('wishes-container');
+    const statHadir = document.getElementById('stat-hadir');
+    const statRagu = document.getElementById('stat-ragu');
+    const statTidak = document.getElementById('stat-tidak');
+    const totalWishesCount = document.getElementById('total-wishes-count');
+    const rsvpForm = document.getElementById('rsvp-form');
+    const btnSubmitRsvp = document.getElementById('btn-submit-rsvp');
+    const inputPax = document.getElementById('input-pax');
+
+    // Elemen Modal Konfirmasi Hapus
+    const modalConfirmDelete = document.getElementById('modal-confirm-delete');
+    const deleteGuestNameEl = document.getElementById('delete-guest-name');
+    const btnCancelDelete = document.getElementById('btn-cancel-delete');
+    const btnConfirmDelete = document.getElementById('btn-confirm-delete');
+
+    let activeRuntimeScriptUrl = (window.GOOGLE_SCRIPT_URL || '').trim();
+    let currentRenderedWishes = [];
+    let fallbackWishes = [];
+    let sheetPollTimer = null;
+    let pendingDeleteWish = null;
+
+    // Penyimpanan kunci item yang dihapus agar langsung hilang tanpa jeda sinkronisasi
+    const DELETED_STORAGE_KEY = 'hn_deleted_wishes_v1';
+    const deletedWishKeys = new Set();
+    try {
+      const savedDeleted = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedDeleted)) {
+        savedDeleted.forEach((k) => deletedWishKeys.add(k));
+      }
+    } catch (e) {
+      // Abaikan jika localStorage dibatasi di iframe
+    }
+
+    function getWishKey(item) {
+      if (!item) return '';
+      const ts = String(item.createdAt || 0);
+      const nm = String(item.name || '').trim().toLowerCase();
+      const msg = String(item.message || '').trim().slice(0, 32).toLowerCase();
+      return `${ts}::${nm}::${msg}`;
+    }
+
+    function markWishKeyDeleted(item) {
+      const key = getWishKey(item);
+      if (!key) return;
+      deletedWishKeys.add(key);
+      try {
+        localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify([...deletedWishKeys]));
+      } catch (e) {
+        // Abaikan jika mode privat/iframe membatasi localStorage
+      }
+    }
+
+    // Kode Google Apps Script siap salin (Mendukung Simpan & Hapus Baris Otomatis)
+    const GOOGLE_APPS_SCRIPT_TEMPLATE = `const SHEET_NAME = 'BukuTamu';
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Timestamp', 'Waktu WIB', 'Nama Lengkap', 'Kehadiran', 'Jumlah Tamu', 'Ucapan & Doa']);
+    sheet.getRange(1, 1, 1, 6).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function deleteMatchingRow(sheet, targetTime, targetName) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return false;
+  const rows = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+  const cleanTargetName = String(targetName || '').trim().toLowerCase();
+  const numTargetTime = Number(targetTime) || 0;
+
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const rowTimeStr = String(rows[i][0] || '').trim();
+    const rowTimeNum = Number(rows[i][0]) || 0;
+    const rowName = String(rows[i][2] || '').trim().toLowerCase();
+
+    const timeMatch = (targetTime && rowTimeStr === String(targetTime)) ||
+                      (numTargetTime > 0 && Math.abs(rowTimeNum - numTargetTime) < 1000);
+    const nameMatch = cleanTargetName && rowName === cleanTargetName;
+
+    if ((timeMatch && (!cleanTargetName || nameMatch)) || (!numTargetTime && nameMatch)) {
+      sheet.deleteRow(i + 2);
+      return true;
+    }
+  }
+  return false;
+}
+
+function doGet(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    const sheet = getOrCreateSheet();
+    const action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : '';
+
+    if (action === 'delete') {
+      const deleted = deleteMatchingRow(sheet, e.parameter.createdAt, e.parameter.name);
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', action: 'delete', deleted: deleted }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const lastRow = sheet.getLastRow();
+    if (lastRow <= 1) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', data: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const rows = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+    const data = rows
+      .filter(r => r[2] || r[5])
+      .map(r => ({
+        createdAt: Number(r[0]) || Date.now(),
+        name: String(r[2] || ''),
+        attendance: String(r[3] || 'Hadir'),
+        pax: String(r[4] || '-'),
+        message: String(r[5] || '')
+      }));
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', data: data }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    const sheet = getOrCreateSheet();
+    const payload = JSON.parse(e.postData.contents);
+
+    if (payload.action === 'delete') {
+      const deleted = deleteMatchingRow(sheet, payload.createdAt, payload.name);
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'ok', action: 'delete', deleted: deleted }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const createdAt = payload.createdAt || Date.now();
+    const waktuWib = Utilities.formatDate(new Date(createdAt), 'Asia/Jakarta', 'dd/MM/yyyy HH:mm:ss');
+
+    sheet.appendRow([
+      createdAt,
+      waktuWib,
+      payload.name || '',
+      payload.attendance || 'Hadir',
+      payload.pax || '-',
+      payload.message || ''
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+    function formatRelativeTime(timestamp) {
+      if (!timestamp) return 'Baru saja';
+      const diffSec = Math.floor((Date.now() - timestamp) / 1000);
+      if (diffSec < 60) return 'Baru saja';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} menit lalu`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr} jam lalu`;
+      const diffDay = Math.floor(diffHr / 24);
+      if (diffDay < 30) return `${diffDay} hari lalu`;
+      return new Date(timestamp).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderWishes(list) {
+      if (!wishesContainer) return;
+      const visibleList = list.filter((item) => !deletedWishKeys.has(getWishKey(item)));
+      const sorted = [...visibleList].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      currentRenderedWishes = sorted;
+
+      let countHadir = 0;
+      let countRagu = 0;
+      let countTidak = 0;
+
+      sorted.forEach((item) => {
+        if (item.attendance === 'Hadir') countHadir++;
+        else if (item.attendance === 'InsyaAllah') countRagu++;
+        else countTidak++;
+      });
+
+      if (statHadir) statHadir.textContent = countHadir;
+      if (statRagu) statRagu.textContent = countRagu;
+      if (statTidak) statTidak.textContent = countTidak;
+      if (totalWishesCount) totalWishesCount.textContent = sorted.length;
+
+      if (sorted.length === 0) {
+        wishesContainer.innerHTML = `
+          <div class="text-center py-8 text-xs text-stone-400">
+            Jadilah yang pertama menuliskan doa restu untuk Hendrik &amp; Nor.
+          </div>
+        `;
+        return;
+      }
+
+      wishesContainer.innerHTML = sorted
+        .map((item, idx) => {
+          const safeName = escapeHtml(item.name || 'Tamu Undangan');
+          const safeMsg = escapeHtml(item.message || '');
+          const safePax = item.pax && item.attendance !== 'Berhalangan' ? ` • ${escapeHtml(item.pax)}` : '';
+          const initials = safeName
+            .split(' ')
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((w) => w[0].toUpperCase())
+            .join('') || 'T';
+
+          let badgeStyle = 'bg-sage-50 text-sage-700 border-sage-200';
+          let badgeIcon = 'fa-circle-check';
+          if (item.attendance === 'InsyaAllah') {
+            badgeStyle = 'bg-amber-50 text-amber-700 border-amber-200';
+            badgeIcon = 'fa-clock';
+          } else if (item.attendance === 'Berhalangan') {
+            badgeStyle = 'bg-stone-100 text-stone-600 border-stone-200';
+            badgeIcon = 'fa-circle-xmark';
+          }
+
+          return `
+            <article class="bg-[#FAF8F4] border border-[#E6DFD1] rounded-2xl p-3.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${initials}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <h5 class="font-semibold text-xs sm:text-[13px] text-[#111111] truncate">${safeName}</h5>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full border ${badgeStyle}">
+                      <i class="fa-solid ${badgeIcon} text-[9px]"></i>
+                      ${escapeHtml(item.attendance || 'Hadir')}${safePax}
+                    </span>
+                  </div>
+                  <p class="text-xs text-[#3E4440] leading-relaxed mt-1.5 whitespace-pre-line break-words">${safeMsg}</p>
+                  <div class="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-[#ECE6DA]/70">
+                    <span class="text-[10px] text-stone-400">
+                      <i class="fa-regular fa-clock mr-1"></i>${formatRelativeTime(item.createdAt)}
+                    </span>
+                    <button
+                      type="button"
+                      data-delete-idx="${idx}"
+                      class="btn-delete-wish inline-flex items-center gap-1 text-[10.5px] font-medium text-stone-400 hover:text-rose-600 hover:bg-rose-50 active:scale-95 px-2.5 py-1 rounded-full transition cursor-pointer"
+                      aria-label="Hapus reservasi dan ucapan ${safeName}"
+                    >
+                      <i class="fa-regular fa-trash-can text-[10px]"></i>
+                      <span>Hapus</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Interaksi Modal Konfirmasi Hapus Ucapan / Reservasi
+    function openDeleteModal(wishItem) {
+      if (!wishItem || !modalConfirmDelete) return;
+      pendingDeleteWish = wishItem;
+      if (deleteGuestNameEl) {
+        deleteGuestNameEl.textContent = wishItem.name || 'Tamu Undangan';
+      }
+      modalConfirmDelete.classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteWish = null;
+      if (modalConfirmDelete) {
+        modalConfirmDelete.classList.add('hidden');
+      }
+    }
+
+    if (wishesContainer) {
+      wishesContainer.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.btn-delete-wish');
+        if (!delBtn) return;
+        const idx = Number(delBtn.getAttribute('data-delete-idx'));
+        const targetItem = currentRenderedWishes[idx];
+        if (targetItem) {
+          openDeleteModal(targetItem);
+        }
+      });
+    }
+
+    if (btnCancelDelete) {
+      btnCancelDelete.addEventListener('click', closeDeleteModal);
+    }
+
+    if (modalConfirmDelete) {
+      modalConfirmDelete.addEventListener('click', (e) => {
+        if (e.target === modalConfirmDelete) closeDeleteModal();
+      });
+    }
+
+    // Muat data buku tamu dari Google Spreadsheet Web App
+    async function fetchGoogleSheetWishes(scriptUrl, showLoadingIndicator = false) {
+      if (!scriptUrl) return false;
+      if (showLoadingIndicator && wishesContainer && currentRenderedWishes.length === 0) {
+        wishesContainer.innerHTML = `
+          <div class="text-center py-8 text-xs text-stone-400">
+            <i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Memuat daftar doa restu tamu...
+          </div>
+        `;
+      }
+
+      const sep = scriptUrl.includes('?') ? '&' : '?';
+      const response = await fetch(`${scriptUrl}${sep}t=${Date.now()}`, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (result && result.status === 'ok' && Array.isArray(result.data)) {
+        fallbackWishes = result.data;
+        renderWishes(result.data);
+        return result.data;
+      }
+      throw new Error(result?.message || 'Format respons tidak sesuai');
+    }
+
+    function startSpreadsheetSync(scriptUrl) {
+      if (!scriptUrl) return;
+      fetchGoogleSheetWishes(scriptUrl, true).catch((err) => {
+        console.error('Gagal memuat Google Sheet:', err);
+        renderWishes(fallbackWishes);
+      });
+
+      if (sheetPollTimer) clearInterval(sheetPollTimer);
+      sheetPollTimer = setInterval(() => {
+        if (!document.hidden && activeRuntimeScriptUrl) {
+          fetchGoogleSheetWishes(activeRuntimeScriptUrl, false).catch(() => {});
+        }
+      }, 25000);
+    }
+
+    /* ----------------------------------------------------------
+       H. PANEL PANDUAN MEMPELAI & UNDUH CSV (?admin=1)
+    ---------------------------------------------------------- */
+    const ownerSetupPanel = document.getElementById('owner-setup-panel');
+    const ownerSetupDesc = document.getElementById('owner-setup-desc');
+    const btnToggleOwnerPanel = document.getElementById('btn-toggle-owner-panel');
+    const modalGithubSetup = document.getElementById('modal-github-setup');
+    const btnOpenSetupModal = document.getElementById('btn-open-setup-modal');
+    const btnCloseSetupModal = document.getElementById('btn-close-setup-modal');
+    const btnCopyGasCode = document.getElementById('btn-copy-gas-code');
+    const btnExportCsv = document.getElementById('btn-export-csv');
+    const inputTestScriptUrl = document.getElementById('input-test-script-url');
+    const btnTestScriptUrl = document.getElementById('btn-test-script-url');
+    const testUrlFeedback = document.getElementById('test-url-feedback');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isAdminMode = urlParams.get('admin') === '1';
+
+    if (ownerSetupPanel && (!activeRuntimeScriptUrl || isAdminMode)) {
+      ownerSetupPanel.classList.remove('hidden');
+    }
+
+    if (btnToggleOwnerPanel && ownerSetupPanel) {
+      btnToggleOwnerPanel.addEventListener('click', () => {
+        ownerSetupPanel.classList.toggle('hidden');
+      });
+    }
+
+    if (btnOpenSetupModal && modalGithubSetup) {
+      btnOpenSetupModal.addEventListener('click', () => {
+        modalGithubSetup.classList.remove('hidden');
+      });
+    }
+
+    if (btnCloseSetupModal && modalGithubSetup) {
+      btnCloseSetupModal.addEventListener('click', () => {
+        modalGithubSetup.classList.add('hidden');
+      });
+      modalGithubSetup.addEventListener('click', (e) => {
+        if (e.target === modalGithubSetup) {
+          modalGithubSetup.classList.add('hidden');
+        }
+      });
+    }
+
+    if (btnCopyGasCode) {
+      btnCopyGasCode.addEventListener('click', () => {
+        copyTextSafe(GOOGLE_APPS_SCRIPT_TEMPLATE, 'Kode Apps Script terbaru (+Hapus) berhasil disalin!');
+      });
+    }
+
+    if (btnTestScriptUrl && inputTestScriptUrl && testUrlFeedback) {
+      btnTestScriptUrl.addEventListener('click', async () => {
+        const candidateUrl = inputTestScriptUrl.value.trim();
+        testUrlFeedback.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+
+        if (!candidateUrl.startsWith('https://script.google.com/macros/s/')) {
+          testUrlFeedback.classList.add('text-rose-600');
+          testUrlFeedback.textContent = '⚠️ Pastikan URL diawali https://script.google.com/macros/s/ dan diakhiri /exec';
+          return;
+        }
+
+        btnTestScriptUrl.disabled = true;
+        btnTestScriptUrl.textContent = 'Mengecek...';
+
+        try {
+          const rows = await fetchGoogleSheetWishes(candidateUrl, false);
+          activeRuntimeScriptUrl = candidateUrl;
+          startSpreadsheetSync(candidateUrl);
+          testUrlFeedback.classList.add('text-emerald-700');
+          testUrlFeedback.textContent = `✅ Berhasil terhubung! Ditemukan ${rows.length} data tamu.`;
+          showToast('Koneksi Google Spreadsheet berhasil!');
+        } catch (err) {
+          testUrlFeedback.classList.add('text-rose-600');
+          testUrlFeedback.textContent = '❌ Gagal terhubung. Pastikan akses diatur ke "Anyone / Siapa saja" saat Deploy.';
+        } finally {
+          btnTestScriptUrl.disabled = false;
+          btnTestScriptUrl.textContent = 'Tes URL';
+        }
+      });
+    }
+
+    if (btnExportCsv) {
+      btnExportCsv.addEventListener('click', () => {
+        if (!currentRenderedWishes.length) {
+          showToast('Belum ada data reservasi untuk diunduh.');
+          return;
+        }
+        const csvHeaders = ['No', 'Waktu', 'Nama Lengkap', 'Kehadiran', 'Jumlah Tamu', 'Ucapan & Doa'];
+        const csvRows = currentRenderedWishes.map((item, idx) => {
+          const waktu = item.createdAt
+            ? new Date(item.createdAt).toLocaleString('id-ID')
+            : '-';
+          const fields = [
+            idx + 1,
+            waktu,
+            item.name || '',
+            item.attendance || '',
+            item.pax || '-',
+            (item.message || '').replace(/\r?\n/g, ' ')
+          ];
+          return fields.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(',');
+        });
+
+        const csvContent = '\uFEFF' + [csvHeaders.join(','), ...csvRows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const downloadUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = 'Rekap_Buku_Tamu_Hendrik_Nor.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(downloadUrl);
+        showToast('Rekap buku tamu (.CSV) berhasil diunduh!');
+      });
+    }
+
+    /* ----------------------------------------------------------
+       I. INISIALISASI PENYIMPANAN, HAPUS DATA & PENGIRIMAN RSVP
+    ---------------------------------------------------------- */
+    renderWishes(fallbackWishes);
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hendrik-nor-wedding-2027';
+
+    // Eksekusi Hapus Ucapan / Reservasi (Google Sheet / Cloud / Lokal)
+    if (btnConfirmDelete) {
+      btnConfirmDelete.addEventListener('click', async () => {
+        if (!pendingDeleteWish) return;
+        const target = pendingDeleteWish;
+        const targetKey = getWishKey(target);
+
+        btnConfirmDelete.disabled = true;
+        btnConfirmDelete.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[11px]"></i><span>Menghapus...</span>`;
+
+        // Hapus langsung dari tampilan & perbarui hitungan kehadiran
+        markWishKeyDeleted(target);
+        fallbackWishes = fallbackWishes.filter((item) => getWishKey(item) !== targetKey);
+        renderWishes(fallbackWishes);
+
+        try {
+          if (activeRuntimeScriptUrl) {
+            const sep = activeRuntimeScriptUrl.includes('?') ? '&' : '?';
+            const delUrl = `${activeRuntimeScriptUrl}${sep}action=delete&createdAt=${encodeURIComponent(target.createdAt || '')}&name=${encodeURIComponent(target.name || '')}&t=${Date.now()}`;
+            const res = await fetch(delUrl, { method: 'GET', redirect: 'follow' });
+            const resJson = await res.json();
+
+            if (resJson && resJson.action === 'delete') {
+              showToast('Reservasi & ucapan berhasil dihapus.');
+              setTimeout(() => {
+                fetchGoogleSheetWishes(activeRuntimeScriptUrl, false).catch(() => {});
+              }, 700);
+            } else {
+              // Jika Apps Script di Google Sheet masih versi lama (sebelum fitur hapus)
+              if (ownerSetupPanel) ownerSetupPanel.classList.remove('hidden');
+              showToast('Dihapus dari daftar! Perbarui kode Apps Script agar terhapus juga di Sheet.');
+            }
+          } else if (
+            db &&
+            currentUser &&
+            target.id &&
+            !String(target.id).startsWith('local-') &&
+            !String(target.id).startsWith('sheet-')
+          ) {
+            const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rsvp_hendrik_nor', target.id));
+            showToast('Reservasi & ucapan berhasil dihapus.');
+          } else {
+            showToast('Reservasi & ucapan berhasil dihapus.');
+          }
+        } catch (err) {
+          showToast('Reservasi & ucapan berhasil dihapus dari tampilan.');
+        } finally {
+          btnConfirmDelete.disabled = false;
+          btnConfirmDelete.innerHTML = `<i class="fa-regular fa-trash-can text-[11px]"></i><span>Ya, Hapus</span>`;
+          closeDeleteModal();
+        }
+      });
+    }
+
+    async function initGuestbookStorage() {
+      // 1. Jika GOOGLE_SCRIPT_URL sudah diisi -> Gunakan Google Spreadsheet (GitHub Pages)
+      if (activeRuntimeScriptUrl) {
+        startSpreadsheetSync(activeRuntimeScriptUrl);
+        return;
+      }
+
+      // 2. Fallback untuk mode pratinjau internal jika belum mengisi GOOGLE_SCRIPT_URL
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+        return;
+      }
+
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (!user || activeRuntimeScriptUrl) return;
+
+          const wishesRef = collection(db, 'artifacts', appId, 'public', 'data', 'rsvp_hendrik_nor');
+          onSnapshot(
+            wishesRef,
+            (snapshot) => {
+              if (activeRuntimeScriptUrl) return;
+              const cloudItems = [];
+              snapshot.forEach((docSnap) => {
+                cloudItems.push({ id: docSnap.id, ...docSnap.data() });
+              });
+              fallbackWishes = cloudItems;
+              renderWishes(cloudItems);
+            },
+            (error) => {
+              console.error('Guestbook listener error:', error);
+            }
+          );
+        });
+      } catch (err) {
+        console.error('Preview storage fallback:', err);
+      }
+    }
+
+    initGuestbookStorage();
+
+    if (rsvpForm) {
+      rsvpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameVal = inputName ? inputName.value.trim() : '';
+        const attendanceVal = inputAttendance ? inputAttendance.value : 'Hadir';
+        const paxVal = attendanceVal === 'Berhalangan' ? '-' : (inputPax ? inputPax.value : '1 Orang');
+        const msgVal = inputMessage ? inputMessage.value.trim() : '';
+
+        if (!nameVal || !msgVal) {
+          showToast('Mohon lengkapi nama dan ucapan doa Anda.');
+          return;
+        }
+
+        if (btnSubmitRsvp) {
+          btnSubmitRsvp.disabled = true;
+          btnSubmitRsvp.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim...</span>`;
+        }
+
+        const newEntry = {
+          name: nameVal,
+          attendance: attendanceVal,
+          pax: paxVal,
+          message: msgVal,
+          createdAt: Date.now(),
+          uid: currentUser ? currentUser.uid : 'guest'
+        };
+
+        try {
+          if (activeRuntimeScriptUrl) {
+            await fetch(activeRuntimeScriptUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(newEntry),
+              redirect: 'follow'
+            });
+            fallbackWishes.unshift({ id: 'sheet-' + Date.now(), ...newEntry });
+            renderWishes(fallbackWishes);
+            setTimeout(() => {
+              fetchGoogleSheetWishes(activeRuntimeScriptUrl, false).catch(() => {});
+            }, 900);
+          } else if (db && currentUser) {
+            const wishesRef = collection(db, 'artifacts', appId, 'public', 'data', 'rsvp_hendrik_nor');
+            await addDoc(wishesRef, newEntry);
+          } else {
+            fallbackWishes.unshift({ id: 'local-' + Date.now(), ...newEntry });
+            renderWishes(fallbackWishes);
+          }
+
+          if (inputMessage) inputMessage.value = '';
+          showToast('Terima kasih! Konfirmasi & doa restu Anda telah tersimpan.');
+        } catch (err) {
+          fallbackWishes.unshift({ id: 'local-' + Date.now(), ...newEntry });
+          renderWishes(fallbackWishes);
+          showToast('Doa restu Anda berhasil ditambahkan!');
+        } finally {
+          if (btnSubmitRsvp) {
+            btnSubmitRsvp.disabled = false;
+            btnSubmitRsvp.innerHTML = `<i class="fa-regular fa-paper-plane"></i><span>Kirim Konfirmasi &amp; Doa</span>`;
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
