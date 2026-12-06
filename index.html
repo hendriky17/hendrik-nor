@@ -1683,9 +1683,36 @@
             <h4 class="text-xs font-bold uppercase tracking-wider text-maroon-800">
               Doa Restu Tamu Undangan
             </h4>
-            <span class="text-[11px] font-semibold bg-maroon-50 text-maroon-700 border border-maroon-200 px-2.5 py-0.5 rounded-full">
-              <span id="total-wishes-count">0</span> Ucapan
-            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold bg-maroon-50 text-maroon-700 border border-maroon-200 px-2.5 py-0.5 rounded-full">
+                <span id="total-wishes-count">0</span> Ucapan
+              </span>
+              <button
+                id="btn-toggle-admin"
+                type="button"
+                title="Mode Admin"
+                class="w-6 h-6 rounded-full bg-maroon-50 hover:bg-maroon-100 text-maroon-700 border border-maroon-200 flex items-center justify-center text-[10px] transition cursor-pointer"
+              >
+                <i id="icon-admin-lock" class="fa-solid fa-lock"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kotak Input PIN Admin (Muncul hanya saat ikon gembok diklik) -->
+          <div id="admin-pin-box" class="hidden mb-3.5 p-2.5 rounded-2xl bg-maroon-50/80 border border-maroon-200 flex items-center gap-2">
+            <input
+              id="input-admin-pin"
+              type="password"
+              placeholder="Masukkan PIN Admin..."
+              class="flex-1 rounded-xl bg-[#FAF3E8] border border-[#DFCBB4] px-3 py-1.5 text-xs text-[#3A1118] focus:outline-none focus:border-maroon-600"
+            />
+            <button
+              id="btn-verify-pin"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-[#FAF3E8] text-xs font-semibold transition cursor-pointer"
+            >
+              Buka
+            </button>
           </div>
 
           <div
@@ -2267,6 +2294,89 @@
       } catch (e) {}
     }
 
+    // --- PROTEKSI HAPUS: TAMU SENDIRI & PIN ADMIN ---
+    const ADMIN_PIN = '280327'; // Ganti PIN rahasia ini sesuai keinginan Anda
+    let isAdminUnlocked = sessionStorage.getItem('hn_admin_unlocked') === '1';
+
+    const MY_WISHES_KEY = 'hn_my_own_wishes_v1';
+    const myOwnWishSignatures = new Set();
+    try {
+      const savedMine = JSON.parse(localStorage.getItem(MY_WISHES_KEY) || '[]');
+      if (Array.isArray(savedMine)) {
+        savedMine.forEach((sig) => myOwnWishSignatures.add(sig));
+      }
+    } catch (e) {}
+
+    function getWishSignature(item) {
+      if (!item) return '';
+      const nm = String(item.name || '').trim().toLowerCase();
+      const msg = String(item.message || '').trim().slice(0, 50).toLowerCase();
+      return `${nm}::${msg}`;
+    }
+
+    function markWishAsMine(item) {
+      const sig = getWishSignature(item);
+      if (!sig) return;
+      myOwnWishSignatures.add(sig);
+      try {
+        localStorage.setItem(MY_WISHES_KEY, JSON.stringify([...myOwnWishSignatures]));
+      } catch (e) {}
+    }
+
+    const btnToggleAdmin = document.getElementById('btn-toggle-admin');
+    const iconAdminLock = document.getElementById('icon-admin-lock');
+    const adminPinBox = document.getElementById('admin-pin-box');
+    const inputAdminPin = document.getElementById('input-admin-pin');
+    const btnVerifyPin = document.getElementById('btn-verify-pin');
+
+    function updateAdminLockUI() {
+      if (!iconAdminLock) return;
+      iconAdminLock.className = isAdminUnlocked ? 'fa-solid fa-lock-open' : 'fa-solid fa-lock';
+    }
+    updateAdminLockUI();
+
+    if (btnToggleAdmin) {
+      btnToggleAdmin.addEventListener('click', () => {
+        if (isAdminUnlocked) {
+          isAdminUnlocked = false;
+          sessionStorage.removeItem('hn_admin_unlocked');
+          updateAdminLockUI();
+          renderWishes(fallbackWishes);
+          showToast('Mode Admin dikunci kembali.');
+        } else if (adminPinBox) {
+          adminPinBox.classList.toggle('hidden');
+          if (!adminPinBox.classList.contains('hidden') && inputAdminPin) {
+            inputAdminPin.focus();
+          }
+        }
+      });
+    }
+
+    function verifyAdminPin() {
+      if (!inputAdminPin) return;
+      if (inputAdminPin.value.trim() === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem('hn_admin_unlocked', '1');
+        inputAdminPin.value = '';
+        if (adminPinBox) adminPinBox.classList.add('hidden');
+        updateAdminLockUI();
+        renderWishes(fallbackWishes);
+        showToast('Mode Admin aktif: Semua tombol hapus dibuka.');
+      } else {
+        showToast('PIN Admin salah!');
+      }
+    }
+
+    if (btnVerifyPin) btnVerifyPin.addEventListener('click', verifyAdminPin);
+    if (inputAdminPin) {
+      inputAdminPin.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          verifyAdminPin();
+        }
+      });
+    }
+
     function formatRelativeTime(timestamp) {
       if (!timestamp) return 'Baru saja';
       const diffSec = Math.floor((Date.now() - timestamp) / 1000);
@@ -2341,6 +2451,8 @@
             badgeIcon = 'fa-circle-xmark';
           }
 
+          const canDelete = isAdminUnlocked || myOwnWishSignatures.has(getWishSignature(item));
+
           return `
             <article class="bg-[#FAF3E8] border border-[#E4D2BE] rounded-2xl p-3.5 shadow-[0_2px_8px_rgba(94,15,29,0.03)] transition">
               <div class="flex items-start gap-3">
@@ -2360,6 +2472,7 @@
                     <span class="text-[10px] text-[#8D656D]">
                       <i class="fa-regular fa-clock mr-1"></i>${formatRelativeTime(item.createdAt)}
                     </span>
+                    ${canDelete ? `
                     <button
                       type="button"
                       data-delete-idx="${idx}"
@@ -2369,6 +2482,7 @@
                       <i class="fa-regular fa-trash-can text-[10px]"></i>
                       <span>Hapus</span>
                     </button>
+                    ` : ''}
                   </div>
                 </div>
               </div>
@@ -2539,6 +2653,8 @@
           message: msgVal,
           createdAt: Date.now()
         };
+
+        markWishAsMine(newEntry);
 
         try {
           if (activeRuntimeScriptUrl) {
